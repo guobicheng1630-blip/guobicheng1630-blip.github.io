@@ -224,6 +224,128 @@ html:lang(zh) header .nav .quote-full{display:inline}html:lang(zh) header .nav .
 @media (max-width: 370px) {
   .product-card .product-art { height: 250px; }
 }
+
+/* Material-led collections, with the photographs floating directly on their surfaces. */
+.series-showcase { padding-top:90px; padding-bottom:100px; }
+.series-showcase .series-heading { margin-bottom:48px; gap:50px; }
+.series-heading h2 { line-height:1.24; }
+.series-heading>p { max-width:385px; font-size:16px; }
+.range-grid { display:grid; grid-template-columns:1.04fr 1fr; gap:34px; align-items:start; }
+.range-card { position:relative; padding:35px 35px 29px; isolation:isolate; min-width:0; }
+.range-card::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--range-surface); border-radius:var(--range-radius); }
+.range-compostable { --range-surface:#eef1e6; --range-ink:#55644b; --range-radius:28px 115px 32px 70px; }
+.range-regular { --range-surface:#edf3f8; --range-ink:#536e89; --range-radius:95px 28px 85px 28px; margin-top:65px; padding-top:38px; }
+.range-top { display:flex; align-items:center; gap:13px; font-size:9px; font-weight:600; letter-spacing:.11em; color:var(--range-ink); }
+.range-index { display:grid; place-items:center; border:1px solid currentColor; width:28px; height:28px; flex-shrink:0; border-radius:50%; font-size:10px; font-weight:400; letter-spacing:0; }
+.range-card h3 { font-size:35px; line-height:1.18; letter-spacing:-.035em; margin-top:20px; }
+.range-art { position:relative; display:flex; justify-content:center; align-items:center; width:100%; height:315px; margin:4px 0 18px; }
+.range-art img { position:relative; z-index:1; width:105%; max-width:none; height:105%; object-fit:contain; transition:transform .55s cubic-bezier(.2,.7,.2,1); filter:drop-shadow(0 18px 12px #1428190d); }
+.sandwich-art img { transform:rotate(4deg); }
+.sliders-art img { width:115%; height:115%; transform:rotate(-6deg); }
+.range-orbit { position:absolute; inset:10% 7%; border:1px solid #98a38a55; border-radius:48% 52% 40% 60% / 58% 40% 60% 42%; transform:rotate(-18deg); }
+.range-regular .range-orbit { inset:17% 1% 8%; border-color:#91abc04a; border-radius:48%; transform:rotate(19deg); }
+.range-regular .range-orbit::after { content:""; position:absolute; inset:12px -12px -12px 12px; border:1px solid #91abc035; border-radius:inherit; }
+.range-photo-note { position:absolute; z-index:2; left:0; bottom:-4px; font-size:9px; color:var(--range-ink); opacity:.75; }
+.range-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid #82948b35; padding-top:18px; color:var(--range-ink); font-size:9px; letter-spacing:.07em; font-weight:600; }
+.range-bottom>p { color:#58666a; margin:16px 0 20px; line-height:1.8; font-size:14px; min-height:51px; max-width:400px; }
+.range-link { display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:600; }
+.range-arrow { width:39px; height:39px; display:grid; place-items:center; border:1px solid #89988e50; border-radius:50%; font-size:22px; font-weight:400; transition:background .25s,color .25s,transform .25s; }
+.range-link:hover .range-arrow { background:var(--navy); color:#fff; transform:rotate(5deg); }
+.range-art:hover img { transform:translateY(-6px) rotate(1deg); }
+.sliders-art:hover img { transform:translateY(-6px) rotate(-3deg); }
+.range-art:focus-visible, .range-link:focus-visible { outline:2px solid var(--red); outline-offset:5px; border-radius:12px; }
+.zipper-showcase { padding-bottom:10px; }
+.zipper-story { position:relative; isolation:isolate; display:grid; grid-template-columns:1.08fr 1fr; gap:25px; padding:20px; min-height:440px; border-radius:90px 25px 90px 25px; overflow:hidden; background:#092b4d; color:#fff; }
+.zipper-story::before { content:""; position:absolute; z-index:-1; width:650px; height:650px; left:-260px; top:-160px; border-radius:50%; background:radial-gradient(circle,#47728b40,transparent 68%); }
+.zipper-stage { position:relative; display:grid; place-items:center; min-width:0; overflow:visible; }
+.stage-caption { position:absolute; left:28px; top:30px; font-size:9px; letter-spacing:.17em; color:#b5c7d5; }
+.stage-orbit { pointer-events:none; position:absolute; width:89%; height:66%; border:1px solid #82a5ba30; border-radius:50%; transform:rotate(-24deg); }
+.orbit-two { width:69%; height:90%; transform:rotate(40deg); border-color:#82a5ba21; }
+.stage-product { position:relative; display:flex; align-items:center; justify-content:center; width:96%; height:330px; margin-left:0; }
+.stage-product img { width:100%; height:100%; object-fit:contain; transform:rotate(-13deg); filter:drop-shadow(0 25px 18px #00152c45); transition:transform .6s; }
+.stage-product:hover img { transform:translateY(-5px) rotate(-10deg); }
+.stage-label { position:absolute; bottom:35px; left:28px; display:flex; align-items:center; gap:10px; color:#bbcede; font-size:11px; letter-spacing:.01em; }
+.stage-dot { height:5px; width:5px; border-radius:50%; background:#e82042; box-shadow:0 0 0 5px #e8204215; flex-shrink:0; }
+.zipper-story-copy { padding:46px 30px 42px 15px; align-self:center; position:relative; z-index:1; }
+.zipper-story-copy>.eyebrow { color:#a8bed0; font-size:9px; letter-spacing:.1em; margin-bottom:23px; }
+.zipper-story-copy h2 { color:white; font-size:40px; line-height:1.24; }
+.zipper-story-copy p { color:#bbcddd; font-size:14px; line-height:1.85; margin:22px 0 18px; max-width:410px; }
+.story-materials { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 27px; }
+.story-materials a { color:#d9e7f0; border:1px solid #809eb446; border-radius:999px; padding:4px 12px; font-size:11px; letter-spacing:.03em; transition:background .2s,border-color .2s; }
+.story-materials a:hover { background:#ffffff15; border-color:#a5b8c8; }
+.zipper-story-copy>.button { display:inline-flex; align-items:center; justify-content:space-between; gap:27px; font-size:12px; padding:13px 21px; }
+.zipper-story-copy>.button>span:last-child { font-size:20px; font-weight:400; }
+html:lang(zh) .range-card h3 { font-size:34px; letter-spacing:0; }
+html:lang(zh) .range-meta { font-size:11px; letter-spacing:.02em; }
+html:lang(zh) .range-top { font-size:10px; letter-spacing:.04em; }
+html:lang(zh) .zipper-story-copy h2 { font-size:35px; line-height:1.4; }
+@media(max-width:1100px) {
+  .range-grid { gap:25px; }
+  .range-card { padding:30px 28px 25px; }
+  .range-art { height:275px; }
+  .range-card h3 { font-size:31px; }
+  .range-meta { font-size:8px; gap:8px; }
+  .zipper-story { gap:15px; }
+  .zipper-story-copy { padding:38px 20px 35px 10px; }
+  .zipper-story-copy h2 { font-size:35px; }
+  .stage-product { height:280px; }
+}
+@media(max-width:900px) {
+  .series-showcase { padding-top:65px; padding-bottom:75px; }
+  .series-showcase .series-heading { gap:30px; margin-bottom:35px; }
+  .series-heading>p { font-size:14px; max-width:300px; }
+  .range-card { padding:28px 24px 23px; }
+  .range-compostable { --range-radius:25px 80px 28px 60px; }
+  .range-regular { --range-radius:70px 25px 60px 25px; margin-top:48px; }
+  .range-card h3,html:lang(zh) .range-card h3 { font-size:28px; }
+  .range-art { height:240px; }
+  .range-top { font-size:8px; gap:8px; }
+  .range-bottom>p { font-size:13px; min-height:70px; }
+  .range-meta { flex-wrap:wrap; justify-content:flex-start; gap:7px 14px; }
+  .range-meta>span:last-child { opacity:.8; }
+  .zipper-story { padding:16px; border-radius:70px 22px 70px 22px; }
+  .zipper-story-copy { padding:35px 15px 35px 5px; }
+  .zipper-story-copy h2,html:lang(zh) .zipper-story-copy h2 { font-size:28px; }
+  .zipper-story-copy p { font-size:13px; }
+  .stage-caption { left:15px; top:38px; font-size:8px; }
+  .stage-label { left:15px; font-size:9px; bottom:43px; max-width:240px; }
+  .stage-product { height:260px; }
+  .story-materials { gap:6px; }
+  .story-materials a { padding:4px 9px; font-size:10px; }
+}
+@media(max-width:680px) {
+  .series-showcase { padding-top:50px; padding-bottom:50px; }
+  .series-showcase .series-heading { display:block; margin-bottom:30px; }
+  .series-heading h2 { font-size:34px; }
+  .series-heading>p { margin-top:18px; max-width:360px; font-size:14px; }
+  .range-grid { grid-template-columns:1fr; gap:28px; }
+  .range-card { width:96%; padding:28px 26px 24px; }
+  .range-regular { justify-self:end; margin-top:0; }
+  .range-art { height:260px; margin-top:0; }
+  .range-card h3,html:lang(zh) .range-card h3 { font-size:30px; margin-top:17px; }
+  .range-top { font-size:9px; }
+  .range-bottom>p { min-height:0; font-size:14px; margin-bottom:17px; }
+  .range-meta { justify-content:space-between; font-size:8px; }
+  .range-link { font-size:13px; }
+  .zipper-story { grid-template-columns:1fr; gap:0; padding:14px; border-radius:58px 20px 58px 20px; }
+  .zipper-stage { height:270px; }
+  .stage-caption { top:20px; left:16px; }
+  .stage-product { width:100%; margin-left:0; height:230px; }
+  .stage-label { bottom:5px; left:16px; font-size:9px; }
+  .stage-orbit { height:77%; width:85%; }
+  .orbit-two { width:58%; height:90%; }
+  .zipper-story-copy { padding:30px 17px 24px; }
+  .zipper-story-copy>.eyebrow { margin-bottom:17px; }
+  .zipper-story-copy h2,html:lang(zh) .zipper-story-copy h2 { font-size:30px; }
+  .zipper-story-copy p { font-size:14px; margin-top:20px; }
+  .story-materials a { font-size:11px; padding:5px 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .range-art img,.stage-product img,.range-arrow { transition:none; }
+  .range-art:hover img { transform:rotate(4deg); }
+  .sliders-art:hover img { transform:rotate(-6deg); }
+  .stage-product:hover img { transform:rotate(-13deg); }
+}
 </style></head>
 <body><a href="#main" class="skip">Skip to content</a><div class="utility"><div class="wrap">Resealable packaging. Thoughtfully specified.<span>For brands, businesses & distributors</span></div></div><header><div class="wrap nav"><a href="#home" class="brand" aria-label="ZIPAX home"><img src="assets/image-01.png" alt="ZIPAX"></a><nav aria-label="Main navigation"><a href="#products" data-nav="products">Our products</a><a href="#solutions" data-nav="solutions">Custom solutions</a><a href="#about" data-nav="about">About ZIPAX</a><a href="#contact" data-nav="contact">Contact</a></nav><button class="button small" data-quote aria-label="Request a quote"><span class="quote-full">Request a quote</span><span class="quote-short">Quote</span></button><div class="language-switch" role="group" aria-label="Language"><button type="button" lang="zh" data-language="zh" aria-pressed="false">中文</button><button type="button" lang="en" data-language="en" aria-pressed="true">EN</button></div><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button></div><div class="mobile-menu" hidden><a href="#products">Our products</a><a href="#solutions">Custom solutions</a><a href="#about">About ZIPAX</a><a href="#contact">Contact</a></div></header>
 <main id="main" tabindex="-1"></main>
@@ -608,7 +730,7 @@ window.ZIPAX_PRODUCTS = [
   }
 ];
 
-window.ZIPAX_IMAGE_ASSETS={"photo-1":"assets/image-02.jpg","photo-2":"assets/image-03.jpg","photo-4":"assets/image-05.jpg","photo-3":"assets/image-68.jpg","photo-5":"assets/image-07.jpg","photo-6":"assets/image-06.jpg","photo-7":"assets/image-08.jpg","photo-8":"assets/image-69.jpg","photo-9":"assets/image-09.jpg","photo-10":"assets/image-70.jpg","photo-11":"assets/image-12.png","photo-13":"assets/image-14.png","photo-12":"assets/image-13.png","photo-15":"assets/image-15.png","photo-14":"assets/image-71.jpg","photo-17":"assets/image-16.png","photo-16":"assets/image-72.jpg","photo-18":"assets/image-73.jpg","photo-19":"assets/image-18.png","photo-20":"assets/image-48.png","photo-21":"assets/image-47.png","photo-22":"assets/image-74.jpg","photo-25":"assets/image-51.webp","photo-24":"assets/image-52.webp","photo-23":"assets/image-53.webp","photo-27":"assets/image-55.webp","photo-29":"assets/image-56.webp","photo-26":"assets/image-75.jpg","photo-28":"assets/image-58.webp","photo-30":"assets/image-76.jpg","photo-31":"assets/image-60.webp","photo-32":"assets/image-61.webp","photo-33":"assets/image-77.jpg","photo-34":"assets/image-63.webp","photo-35":"assets/image-64.webp","photo-38":"assets/image-67.webp","photo-37":"assets/image-65.webp","photo-36":"assets/image-78.jpg","photo-39":"assets/image-62.webp","photo-41":"assets/image-57.webp","photo-40":"assets/image-79.jpg","photo-42":"assets/image-66.webp","photo-43":"assets/image-80.jpg","hero-slider-cutout":"assets/image-48.png","hero-profile-cutout":"assets/image-50.png"};
+window.ZIPAX_IMAGE_ASSETS={"photo-1":"assets/image-02.jpg","photo-2":"assets/image-03.jpg","photo-3":"assets/image-68.jpg","photo-4":"assets/image-05.jpg","photo-5":"assets/image-07.jpg","photo-6":"assets/image-06.jpg","photo-7":"assets/image-08.jpg","photo-8":"assets/image-69.jpg","photo-9":"assets/image-09.jpg","photo-10":"assets/image-70.jpg","photo-11":"assets/image-12.png","photo-12":"assets/image-13.png","photo-13":"assets/image-14.png","photo-14":"assets/image-71.jpg","photo-15":"assets/image-15.png","photo-16":"assets/image-72.jpg","photo-17":"assets/image-16.png","photo-18":"assets/image-73.jpg","photo-19":"assets/image-18.png","photo-20":"assets/image-48.png","photo-21":"assets/image-47.png","photo-22":"assets/image-74.jpg","photo-25":"assets/image-51.webp","photo-23":"assets/image-53.webp","photo-24":"assets/image-52.webp","photo-26":"assets/image-75.jpg","photo-27":"assets/image-55.webp","photo-29":"assets/image-56.webp","photo-28":"assets/image-58.webp","photo-30":"assets/image-76.jpg","photo-32":"assets/image-61.webp","photo-31":"assets/image-60.webp","photo-33":"assets/image-77.jpg","photo-34":"assets/image-63.webp","photo-35":"assets/image-64.webp","photo-36":"assets/image-78.jpg","photo-38":"assets/image-67.webp","photo-37":"assets/image-65.webp","photo-39":"assets/image-62.webp","photo-41":"assets/image-57.webp","photo-40":"assets/image-79.jpg","photo-42":"assets/image-66.webp","photo-43":"assets/image-80.jpg","hero-slider-cutout":"assets/image-48.png","hero-profile-cutout":"assets/image-50.png","home-sandwich-cutout":"assets/image-81.png","home-ring-sliders-cutout":"assets/image-82.png"};
 window.ZIPAX_PHOTO_MAP={"compostable-resealable-single":{"images":["photo-1","photo-2"],"scope":"family-reference","caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-resealable-double":{"images":["photo-2","photo-1"],"scope":"family-reference","caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-slider-general":{"images":["photo-3","photo-4"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-mailing":{"images":["photo-5","photo-6"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-vest":{"images":["photo-7"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-pet-waste":{"images":["photo-8","photo-9"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"regular-pe-single":{"images":["photo-10","photo-11"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-pe-double":{"images":["photo-12","photo-13"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-pp-single":{"images":["photo-14","photo-15"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-pp-double":{"images":["photo-16","photo-17"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-slider-general":{"images":["photo-18","photo-19"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-slider-waterproof":{"images":["photo-20","photo-19"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"compostable-slider-waterproof":{"images":["photo-21"],"scope":"format-reference","whiteCover":true,"caption":"Slider bag photograph · Format reference only; material and waterproof specifications are confirmed during enquiry."},"profile-pe":{"images":["photo-22","photo-23","photo-24","photo-25"],"labels":["PE · Flange Zipper","PE · String Zipper","PE · Slider Zipper","PE · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-pp":{"images":["photo-26","photo-27","photo-28","photo-29"],"labels":["PP · Flange Zipper","PP · String Zipper","PP · Slider Zipper","PP · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-pvc":{"images":["photo-30","photo-31","photo-32"],"labels":["PVC · Slider Zipper","PVC · Slider Zipper","PVC · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-eva":{"images":["photo-33","photo-34","photo-35"],"labels":["EVA · Slider Zipper","EVA · Flange Zipper","EVA · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-pla":{"images":["photo-36","photo-37","photo-38"],"labels":["PLA · Flange Zipper","PLA · Slider Zipper","PLA · String Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-slider":{"images":["photo-30","photo-24","photo-28","photo-39","photo-37"],"labels":["PVC · Slider Zipper","PE · Slider Zipper","PP · Slider Zipper","EVA · Slider Zipper","PLA · Slider Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-flange":{"images":["photo-40","photo-25","photo-41","photo-32","photo-42"],"labels":["EVA · Flange Zipper","PE · Flange Zipper","PP · Flange Zipper","PVC · Flange Zipper","PLA · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-string":{"images":["photo-43","photo-27","photo-38"],"labels":["PE · String Zipper","PP · String Zipper","PLA · String Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."}};
 window.ZIPAX_ZH={
   "Skip to content": "跳转到正文",
@@ -1031,7 +1153,7 @@ window.ZIPAX_ZH={
   "Water-filled transparent slider bag with red fruit": "装有水和红色果实的透明滑块拉链袋",
   "Transparent blue zipper profile, horizontal": "横向透明浅蓝色拉链型材",
   "Waterproof slider bags": "防水滑块拉链袋",
-  "Slider and press-to-close zipper profiles": "滑块拉链与按压式拉链型材组合",
+  "Slider and press-to-close zipper profiles": "滑块与按压式拉链型材",
   "Confidence in every seal.": "把安心，封进每一袋。",
   "A company dedicated to resealable packaging and zipper solutions.": "一家专注自封包装与拉链解决方案的公司。",
   "ZIPAX — Confidence in every seal.": "ZIPAX — 把安心，封进每一袋。",
@@ -1122,7 +1244,22 @@ window.ZIPAX_ZH={
   "Explore PE, PP, PVC, EVA and PLA profiles. Find your starting point by material or by closure structure.": "探索 PE、PP、PVC、EVA 与 PLA 拉链型材，从材料或封口结构找到适合的方案。",
   "Zipper": "拉链型材",
   "Zipper Series": "拉链型材",
-  "PE and PP resealable bags, with single-zip, double-zip and slider options.": "PE 与 PP 自封袋，提供单拉链、双拉链及滑块袋型。"
+  "PE and PP resealable bags, with single-zip, double-zip and slider options.": "PE 与 PP 自封袋，提供单拉链、双拉链及滑块袋型。",
+  "Two collections.": "两大系列，",
+  "Different ways to fit.": "各有所长。",
+  "Choose your material direction, then find the bag that works for your product.": "从材料出发，找到适合您产品的袋型与封口。",
+  "COMPOSTABLE MATERIAL OPTIONS": "可堆肥材料选择",
+  "PE & PP MATERIAL OPTIONS": "PE 与 PP 材料选择",
+  "Explore Compostable Series": "探索可堆肥系列",
+  "Explore Regular Series": "探索常规系列",
+  "Frosted resealable bag with a seeded sandwich": "装有谷物三明治的磨砂自封袋",
+  "Five frosted bags with ring sliders": "五款圆环滑块磨砂拉链袋",
+  "5 BAG FORMATS": "五类袋型",
+  "FROM FOOD TO MAILING": "从食品到寄递",
+  "PRESS OR SLIDE TO CLOSE": "按压封合 · 滑块开合",
+  "A CLOSER CONNECTION": "细节，让连接更紧密",
+  "Two ways to close. One considered detail.": "按压或滑动，细节各有考量。",
+  "Explore zipper materials": "探索拉链材料"
 }
 ;
 // UI translations are applied to text nodes only; form values and product IDs stay canonical.
@@ -1236,7 +1373,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-gallery-pr
 
   const revealSelector = [
     '.hero-copy', '.hero-art', '.market-intro', '.market-item', '.heading-row', '.collection',
-    '.feature', '.application', '.contact-banner', '.page-intro > .wrap',
+    '.feature', '.range-card', '.zipper-story', '.application', '.contact-banner', '.page-intro > .wrap',
     '.detail-grid > *', '.detail-notes > *', '.related > h2', '.product-card',
     '.editorial > *', '.service-grid > article', '.faq > details', '.contact-layout > *'
   ].join(',');
@@ -1434,6 +1571,63 @@ function switchZipperView(view){
 }
 document.addEventListener('click',e=>{const button=e.target.closest('[data-profile-view]');if(button)switchZipperView(button.dataset.profileView);});
 
+function homeCollections(){return `
+<section class="wrap section series-showcase" aria-labelledby="collections-title">
+  <div class="heading-row series-heading">
+    <div><span class="eyebrow accent">OUR COLLECTIONS</span><h2 id="collections-title">Two collections.<br>Different ways to fit.</h2></div>
+    <p>Choose your material direction, then find the bag that works for your product.</p>
+  </div>
+  <div class="range-grid">
+    <article class="range-card range-compostable">
+      <div class="range-top"><span class="range-index" aria-hidden="true">01</span><span>COMPOSTABLE MATERIAL OPTIONS</span></div>
+      <h3>Compostable Series</h3>
+      <a class="range-art sandwich-art" href="#products?series=Compostable" aria-label="Explore Compostable Series">
+        <span class="range-orbit" aria-hidden="true"></span>
+        <img src="${window.ZIPAX_IMAGE_ASSETS['home-sandwich-cutout']}" alt="Frosted resealable bag with a seeded sandwich" loading="lazy" decoding="async">
+        <span class="range-photo-note">Range reference image</span>
+      </a>
+      <div class="range-bottom">
+        <div class="range-meta"><span>5 BAG FORMATS</span><span>FROM FOOD TO MAILING</span></div>
+        <p>Resealable, slider, mailing, vest and pet waste bags.</p>
+        <a class="range-link" href="#products?series=Compostable"><span>Explore the series</span><span class="range-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="range-card range-regular">
+      <div class="range-top"><span class="range-index" aria-hidden="true">02</span><span>PE & PP MATERIAL OPTIONS</span></div>
+      <h3>Regular Series</h3>
+      <a class="range-art sliders-art" href="#products?series=Regular" aria-label="Explore Regular Series">
+        <span class="range-orbit" aria-hidden="true"></span>
+        <img src="${window.ZIPAX_IMAGE_ASSETS['home-ring-sliders-cutout']}" alt="Five frosted bags with ring sliders" loading="lazy" decoding="async">
+        <span class="range-photo-note">Range reference image</span>
+      </a>
+      <div class="range-bottom">
+        <div class="range-meta"><span>PE / PP</span><span>PRESS OR SLIDE TO CLOSE</span></div>
+        <p>PE and PP resealable bags, with single-zip, double-zip and slider options.</p>
+        <a class="range-link" href="#products?series=Regular"><span>Explore the series</span><span class="range-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </div>
+</section>`;}
+
+function homeZipperFeature(){return `
+<section class="wrap zipper-showcase" aria-labelledby="zipper-showcase-title">
+  <div class="zipper-story">
+    <div class="zipper-stage">
+      <span class="stage-caption">A CLOSER CONNECTION</span>
+      <span class="stage-orbit orbit-one" aria-hidden="true"></span><span class="stage-orbit orbit-two" aria-hidden="true"></span>
+      <a class="stage-product" href="#products?category=Zipper%20Profiles" aria-label="Explore zipper profiles"><img src="${window.ZIPAX_IMAGE_ASSETS['hero-profile-cutout']}" alt="Slider and press-to-close zipper profiles" loading="lazy" decoding="async"></a>
+      <div class="stage-label"><span class="stage-dot" aria-hidden="true"></span><span>Two ways to close. One considered detail.</span></div>
+    </div>
+    <div class="zipper-story-copy">
+      <span class="eyebrow">THE DETAIL THAT CONNECTS IT ALL</span>
+      <h2 id="zipper-showcase-title">The right material.<br>The right structure.</h2>
+      <p>Explore PE, PP, PVC, EVA and PLA profiles. Find your starting point by material or by closure structure.</p>
+      <div class="story-materials" aria-label="Explore zipper materials">${['PE','PP','PVC','EVA','PLA'].map(m=>`<a href="#product/profile-${m.toLowerCase()}" aria-label="${m} Zipper">${m}</a>`).join('')}</div>
+      <a class="button white" href="#products?category=Zipper%20Profiles"><span>Explore zipper profiles</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>`;}
+
 'use strict';
 const $=id=>document.getElementById(id),P=window.ZIPAX_PRODUCTS;let svgIndex=0,lastTrigger=null,lastQKind=null;const state={series:'All',category:'All',query:'',profileView:'material'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1458,7 +1652,7 @@ function art(kind='zip',series='Regular',label='ZIPAX'){
 function heroArt(){return `<svg viewBox="0 0 610 520" role="img" aria-label="ZIPAX resealable and slider bag collection"><defs><linearGradient id="halo" x1="0" x2="1" y2="1"><stop stop-color="#d9e3ef"/><stop offset="1" stop-color="#eef3f8"/></linearGradient></defs><circle cx="340" cy="253" r="212" fill="url(#halo)"/><circle cx="340" cy="253" r="236" stroke="#dce5ef" fill="none"/><path d="M110 444H595" stroke="#c2cfdc"/><g transform="translate(165 0) rotate(9 200 220)"><svg width="420" height="405">${art('zip','Compostable').replace(/<svg[^>]*>|<\/svg>/g,'')}</svg></g><g transform="translate(-19 140) rotate(-9 180 190)"><svg width="390" height="345" viewBox="0 0 360 320">${art('slider').replace(/<svg[^>]*>|<\/svg>/g,'')}</svg></g><g transform="translate(385 324)"><rect width="160" height="94" rx="4" fill="#fff" stroke="#d4dce6"/><path d="M20 38H72v-9h13v9h53" fill="none" stroke="#d81b30" stroke-width="4"/><path d="M20 48H72v9h13v-9h53" fill="none" stroke="#0b2b51" stroke-width="4"/><text x="20" y="77" font-size="9" fill="#667d95" font-family="sans-serif" letter-spacing="1">IT STARTS WITH THE SEAL.</text></g></svg>`;}
 function banner(){return `<section class="wrap"><div class="contact-banner"><div><h2>The right packaging starts here.</h2><p>Share your product, your requirements and your next idea.</p></div><button class="button red" data-quote>Talk to ZIPAX</button></div></section>`;}
 function sealRibbon(){return `<svg class="seal-ribbon" viewBox="0 0 1600 180" preserveAspectRatio="none" aria-hidden="true"><path class="ribbon-ground" d="M-80 177C350 181 600 39 1030 83S1480 139 1690 32L1690 220H-80Z"/><path class="ribbon-red" d="M-80 150C330 160 570 4 1010 56S1450 112 1690 4"/><path class="ribbon-navy" d="M-80 177C350 181 600 39 1030 83S1480 139 1690 32"/></svg>`;}
-function home(){return `<div class="home-page"><section class="hero hero-fluid"><div class="wrap hero-inner"><div class="hero-copy"><span class="eyebrow accent">RESEALABLE PACKAGING & ZIPPER SOLUTIONS</span><h1 class="hero-brand-headline"><span class="hero-brand-name">ZIPAX</span><span class="light hero-brand-promise">Confidence in every seal.</span></h1><p class="hero-company-intro">A company dedicated to resealable packaging and zipper solutions.</p><div class="hero-actions"><a class="button red" href="#products">Explore our products</a><button class="button secondary" data-quote>Request a quote</button></div><div class="hero-mini-note"><span class="mini-seal" aria-hidden="true"></span><span>Your product. Your specification.</span></div></div><div class="hero-art">${photographicHero()}</div></div>${sealRibbon()}</section><section class="market-section"><div class="wrap market-inner"><h2 class="market-intro">PACKAGING FOR YOUR BUSINESS</h2><div class="market-list"><div class="market-item"><div class="market-icon" aria-hidden="true">${icon('food')}</div><div><h3>Food & beverage</h3><p>Food storage & everyday convenience</p></div></div><div class="market-item"><div class="market-icon" aria-hidden="true">${icon('commerce')}</div><div><h3>E-commerce & retail</h3><p>Packing, shipping & presentation</p></div></div><div class="market-item"><div class="market-icon" aria-hidden="true"><svg viewBox="0 0 34 36"><path d="M5 12h18v19H5zM10 12V7h18v19h-5M15 7V2h17v19h-4M9 17h10M9 21h10M9 25h6"/></svg></div><div><h3>Packaging distributors</h3><p>Profiles, bags & custom specifications</p></div></div></div></div></section><section class="wrap section series-section"><div class="heading-row"><div><span class="eyebrow accent">OUR COLLECTIONS</span><h2>Two series.<br>A world of possibilities.</h2></div><p>A clear choice of formats, materials and closures. Find the right starting point for your packaging.</p></div><div class="collections"><article class="collection"><a class="collection-art" href="#products?series=Compostable" aria-label="Compostable Series">${photoFor('compostable-resealable-single')}<span class="collection-photo-note">Range reference image</span><span class="collection-stamp">Compostable Series</span></a><div class="collection-copy"><span class="eyebrow">BAGS FOR EVERYDAY APPLICATIONS</span><h3>Compostable Series</h3><p>Resealable, slider, mailing, vest and pet waste bags.</p><a class="text-button" href="#products?series=Compostable">Explore the series</a></div></article><article class="collection regular"><a class="collection-art" href="#products?series=Regular" aria-label="Regular Series">${photoFor('regular-slider-general')}<span class="collection-stamp">Regular Series</span></a><div class="collection-copy"><span class="eyebrow">VERSATILE FORMATS & CLOSURES</span><h3>Regular Series</h3><p>PE and PP resealable bags, with single-zip, double-zip and slider options.</p><a class="text-button" href="#products?series=Regular">Explore the series</a></div></article></div></section><section class="wrap feature-section"><div class="feature"><div class="feature-visual"><span class="profile-label">PE</span>${photoFor('profile-pe')}<span class="profile-detail-label">A closer look at the connection.</span></div><div class="feature-copy"><span class="eyebrow">THE DETAIL THAT CONNECTS IT ALL</span><h2>The right material.<br>The right structure.</h2><p>Explore PE, PP, PVC, EVA and PLA profiles. Find your starting point by material or by closure structure.</p><a class="button white" href="#products?category=Zipper%20Profiles">Explore zipper profiles</a></div></div></section><section class="section wrap application-section"><div class="heading-row"><div><span class="eyebrow accent">MADE FOR YOUR APPLICATION</span><h2>Different products.<br>One thoughtful approach.</h2></div><a class="text-button" href="#solutions">Discover custom solutions</a></div><div class="applications"><article class="application">${icon('food')}<div><h3>Food packaging</h3><p>Explore bag and profile options around your contents and closure requirements.</p></div></article><article class="application">${icon('commerce')}<div><h3>Mailing & delivery</h3><p>Find mailing formats and closure solutions for your fulfilment needs.</p></div></article><article class="application">${icon('retail')}<div><h3>Retail & garments</h3><p>Consider resealable and slider formats with your own size, colour and print.</p></div></article><article class="application">${icon('industry')}<div><h3>Packaging partners</h3><p>Discuss profiles, materials and specifications for your product range.</p></div></article></div></section>${banner()}</div>`;}
+function home(){return `<div class="home-page"><section class="hero hero-fluid"><div class="wrap hero-inner"><div class="hero-copy"><span class="eyebrow accent">RESEALABLE PACKAGING & ZIPPER SOLUTIONS</span><h1 class="hero-brand-headline"><span class="hero-brand-name">ZIPAX</span><span class="light hero-brand-promise">Confidence in every seal.</span></h1><p class="hero-company-intro">A company dedicated to resealable packaging and zipper solutions.</p><div class="hero-actions"><a class="button red" href="#products">Explore our products</a><button class="button secondary" data-quote>Request a quote</button></div><div class="hero-mini-note"><span class="mini-seal" aria-hidden="true"></span><span>Your product. Your specification.</span></div></div><div class="hero-art">${photographicHero()}</div></div>${sealRibbon()}</section><section class="market-section"><div class="wrap market-inner"><h2 class="market-intro">PACKAGING FOR YOUR BUSINESS</h2><div class="market-list"><div class="market-item"><div class="market-icon" aria-hidden="true">${icon('food')}</div><div><h3>Food & beverage</h3><p>Food storage & everyday convenience</p></div></div><div class="market-item"><div class="market-icon" aria-hidden="true">${icon('commerce')}</div><div><h3>E-commerce & retail</h3><p>Packing, shipping & presentation</p></div></div><div class="market-item"><div class="market-icon" aria-hidden="true"><svg viewBox="0 0 34 36"><path d="M5 12h18v19H5zM10 12V7h18v19h-5M15 7V2h17v19h-4M9 17h10M9 21h10M9 25h6"/></svg></div><div><h3>Packaging distributors</h3><p>Profiles, bags & custom specifications</p></div></div></div></div></section>${homeCollections()}${homeZipperFeature()}<section class="section wrap application-section"><div class="heading-row"><div><span class="eyebrow accent">MADE FOR YOUR APPLICATION</span><h2>Different products.<br>One thoughtful approach.</h2></div><a class="text-button" href="#solutions">Discover custom solutions</a></div><div class="applications"><article class="application">${icon('food')}<div><h3>Food packaging</h3><p>Explore bag and profile options around your contents and closure requirements.</p></div></article><article class="application">${icon('commerce')}<div><h3>Mailing & delivery</h3><p>Find mailing formats and closure solutions for your fulfilment needs.</p></div></article><article class="application">${icon('retail')}<div><h3>Retail & garments</h3><p>Consider resealable and slider formats with your own size, colour and print.</p></div></article><article class="application">${icon('industry')}<div><h3>Packaging partners</h3><p>Discuss profiles, materials and specifications for your product range.</p></div></article></div></section>${banner()}</div>`;}
 function intro(title,description,crumb=title){return `<section class="page-intro"><div class="wrap"><div class="breadcrumb"><a href="#home">Home</a><span>/</span><span>${esc(crumb)}</span></div><div class="intro-bottom"><div><span class="eyebrow accent">ZIPAX</span><h1>${title}</h1><p>${description}</p></div></div></div></section>`;}
 function filterLink(series,category='All'){let q=new URLSearchParams();if(series!=='All')q.set('series',series);if(category!=='All')q.set('category',category);return '#products'+(q.size?'?'+q:'');}
 function sidebar(){const bags=P.filter(p=>p.kind!=='profile');return `<div class="sidebar-label">PRODUCT COLLECTIONS</div><a class="filter-all ${state.series==='All'&&!isZipperCatalog()?'active':''}" href="#products">All products <span class="count">${mainCatalogue().length}</span></a>${['Compostable','Regular'].map(s=>`<a class="filter-series ${state.series===s&&state.category==='All'?'active':''}" href="${filterLink(s)}">${s} Series <span class="count">${bags.filter(p=>p.series===s).length}</span></a>${[...new Set(bags.filter(p=>p.series===s).map(p=>p.category))].map(c=>`<a class="filter-category ${state.series===s&&state.category===c?'active':''}" href="${filterLink(s,c)}">${shortCat(c)} <span class="count">${bags.filter(p=>p.series===s&&p.category===c).length}</span></a>`).join('')}`).join('')}<a class="filter-series sidebar-profiles ${isZipperCatalog()?'active':''}" href="${zipperLink()}">Zipper Profiles <span class="count">5</span></a><div class="sidebar-help"><h3>Need a closer fit?</h3><p>Tell us about your product. We’ll help you specify the details.</p><button class="text-button" data-quote>Ask about customisation</button></div>`;}
