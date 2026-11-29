@@ -1,7 +1,7 @@
 # ZIPAX
 
-Bilingual packaging website prototype for a university project.
+Bilingual packaging website with ZIPAX Studio.
 
 Live website: https://guobicheng1630-blip.github.io/zipax/
 
-Front end only. Enquiries and selected files stay in the visitor’s browser; no information is submitted.
+Design drafts are stored locally. Enquiries are delivered through FormSubmit; submissions with files use its full confirmation form. Client authorisation, orders, payments and live AI are not yet connected.
