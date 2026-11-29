@@ -680,6 +680,7 @@ body.studio-active header{box-shadow:none;background:#fff}
 .studio-workspace .studio-field-grid{gap:17px 15px}
 .studio-workspace .studio-field{font-size:12px;gap:6px}
 .studio-workspace .studio-field input,.studio-workspace .studio-field select,.studio-workspace .studio-field textarea{min-height:40px;padding:9px 11px;font-size:12px;border-radius:7px}
+.studio-workspace .studio-field input[type=range]{padding:0;min-height:36px}
 .studio-workspace .studio-field>span,.studio-workspace .studio-color-field>span{font-size:11px;font-weight:500}
 .studio-workspace .studio-help,.studio-workspace .studio-field small{font-size:10px;line-height:1.7}
 .studio-workspace .studio-check{font-size:11px;gap:8px}
@@ -748,6 +749,15 @@ body.studio-active>.studio-chat-open{display:none!important}
 .studio-choice-option[aria-selected=true]{background:#edf3f7}
 .studio-choice-check{width:18px;height:18px;fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;flex:none}
 .studio-choice-option[aria-selected=true] .studio-choice-check{opacity:1}
+.studio-choice-option[hidden],.studio-choice-empty[hidden]{display:none}
+.studio-search-popover{display:flex;flex-direction:column;overflow:hidden}
+.studio-choice-search{flex:none;padding:5px 5px 10px;border-bottom:1px solid #e3e9e8}
+.studio-choice-search input{display:block;width:100%;min-width:0;padding:11px 12px;border:1px solid #d0dcdE;border-radius:11px;background:#f6f8f6;color:var(--navy);font-size:12px;line-height:1.5}
+.studio-choice-search input:focus{outline:2px solid #7c9caf;outline-offset:1px}
+.studio-choice-results{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-top:5px}
+.studio-choice-empty{padding:18px 12px;margin:0;font-size:12px;color:var(--muted)}
+.studio-choice[aria-invalid=true]{border-color:var(--red)}
+.studio-field .studio-choice-error{color:var(--red)}
 .studio-material-swatch{width:36px;height:42px;border:1px solid #a8bac2;border-radius:5px 5px 8px 8px;position:relative;flex:none;box-shadow:inset 3px 0 5px #fff8;background:linear-gradient(100deg,#edf1ef80,#f8faf840 55%,#e0e7e455)}
 .studio-material-swatch:before{content:"";position:absolute;left:2px;right:2px;top:5px;border-top:2px solid #8faeb8}
 .studio-material-swatch:after{content:"";position:absolute;top:11px;bottom:5px;left:5px;width:3px;border-radius:50%;background:#fff8}
@@ -1162,7 +1172,7 @@ window.ZIPAX_PRODUCTS = [
   }
 ];
 
-window.ZIPAX_IMAGE_ASSETS={"photo-1":"assets/image-02.jpg","photo-2":"assets/image-03.jpg","photo-4":"assets/image-05.jpg","photo-3":"assets/image-68.jpg","photo-5":"assets/image-07.jpg","photo-6":"assets/image-06.jpg","photo-7":"assets/image-08.jpg","photo-8":"assets/image-69.jpg","photo-9":"assets/image-09.jpg","photo-10":"assets/image-70.jpg","photo-11":"assets/image-12.png","photo-12":"assets/image-13.png","photo-13":"assets/image-14.png","photo-15":"assets/image-15.png","photo-14":"assets/image-71.jpg","photo-17":"assets/image-16.png","photo-16":"assets/image-72.jpg","photo-18":"assets/image-73.jpg","photo-19":"assets/image-18.png","photo-20":"assets/image-48.png","photo-21":"assets/image-47.png","photo-22":"assets/image-74.jpg","photo-25":"assets/image-51.webp","photo-23":"assets/image-53.webp","photo-24":"assets/image-52.webp","photo-26":"assets/image-75.jpg","photo-27":"assets/image-55.webp","photo-29":"assets/image-56.webp","photo-28":"assets/image-58.webp","photo-30":"assets/image-76.jpg","photo-32":"assets/image-61.webp","photo-31":"assets/image-60.webp","photo-33":"assets/image-77.jpg","photo-34":"assets/image-63.webp","photo-35":"assets/image-64.webp","photo-36":"assets/image-78.jpg","photo-37":"assets/image-65.webp","photo-38":"assets/image-67.webp","photo-39":"assets/image-62.webp","photo-41":"assets/image-57.webp","photo-40":"assets/image-79.jpg","photo-42":"assets/image-66.webp","photo-43":"assets/image-80.jpg","hero-slider-cutout":"assets/image-48.png","hero-profile-cutout":"assets/image-50.png","home-sandwich-cutout":"assets/image-81.png","home-regular-food-cutout":"assets/image-86.png","home-zipper-solid":"assets/image-85.png","studio-manufacturing":"assets/image-87.jpg"};
+window.ZIPAX_IMAGE_ASSETS={"photo-2":"assets/image-03.jpg","photo-1":"assets/image-02.jpg","photo-4":"assets/image-05.jpg","photo-3":"assets/image-68.jpg","photo-5":"assets/image-07.jpg","photo-6":"assets/image-06.jpg","photo-7":"assets/image-08.jpg","photo-8":"assets/image-69.jpg","photo-9":"assets/image-09.jpg","photo-10":"assets/image-70.jpg","photo-11":"assets/image-12.png","photo-13":"assets/image-14.png","photo-12":"assets/image-13.png","photo-15":"assets/image-15.png","photo-14":"assets/image-71.jpg","photo-17":"assets/image-16.png","photo-16":"assets/image-72.jpg","photo-18":"assets/image-73.jpg","photo-19":"assets/image-18.png","photo-20":"assets/image-48.png","photo-21":"assets/image-47.png","photo-22":"assets/image-74.jpg","photo-25":"assets/image-51.webp","photo-24":"assets/image-52.webp","photo-23":"assets/image-53.webp","photo-26":"assets/image-75.jpg","photo-27":"assets/image-55.webp","photo-29":"assets/image-56.webp","photo-28":"assets/image-58.webp","photo-30":"assets/image-76.jpg","photo-31":"assets/image-60.webp","photo-32":"assets/image-61.webp","photo-33":"assets/image-77.jpg","photo-34":"assets/image-63.webp","photo-35":"assets/image-64.webp","photo-36":"assets/image-78.jpg","photo-37":"assets/image-65.webp","photo-38":"assets/image-67.webp","photo-39":"assets/image-62.webp","photo-41":"assets/image-57.webp","photo-40":"assets/image-79.jpg","photo-42":"assets/image-66.webp","photo-43":"assets/image-80.jpg","hero-slider-cutout":"assets/image-48.png","hero-profile-cutout":"assets/image-50.png","home-sandwich-cutout":"assets/image-81.png","home-regular-food-cutout":"assets/image-86.png","home-zipper-solid":"assets/image-85.png","studio-manufacturing":"assets/image-87.jpg"};
 window.ZIPAX_PHOTO_MAP={"compostable-resealable-single":{"images":["photo-1","photo-2"],"scope":"family-reference","caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-resealable-double":{"images":["photo-2","photo-1"],"scope":"family-reference","caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-slider-general":{"images":["photo-3","photo-4"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-mailing":{"images":["photo-5","photo-6"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-vest":{"images":["photo-7"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-pet-waste":{"images":["photo-8","photo-9"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"regular-pe-single":{"images":["photo-10","photo-11"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-pe-double":{"images":["photo-12","photo-13"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-pp-single":{"images":["photo-14","photo-15"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-pp-double":{"images":["photo-16","photo-17"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-slider-general":{"images":["photo-18","photo-19"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-slider-waterproof":{"images":["photo-20","photo-19"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"compostable-slider-waterproof":{"images":["photo-21"],"scope":"format-reference","whiteCover":true,"caption":"Slider bag photograph · Format reference only; material and waterproof specifications are confirmed during enquiry."},"profile-pe":{"images":["photo-22","photo-23","photo-24","photo-25"],"labels":["PE · Flange Zipper","PE · String Zipper","PE · Slider Zipper","PE · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-pp":{"images":["photo-26","photo-27","photo-28","photo-29"],"labels":["PP · Flange Zipper","PP · String Zipper","PP · Slider Zipper","PP · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-pvc":{"images":["photo-30","photo-31","photo-32"],"labels":["PVC · Slider Zipper","PVC · Slider Zipper","PVC · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-eva":{"images":["photo-33","photo-34","photo-35"],"labels":["EVA · Slider Zipper","EVA · Flange Zipper","EVA · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-pla":{"images":["photo-36","photo-37","photo-38"],"labels":["PLA · Flange Zipper","PLA · Slider Zipper","PLA · String Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-slider":{"images":["photo-30","photo-24","photo-28","photo-39","photo-37"],"labels":["PVC · Slider Zipper","PE · Slider Zipper","PP · Slider Zipper","EVA · Slider Zipper","PLA · Slider Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-flange":{"images":["photo-40","photo-25","photo-41","photo-32","photo-42"],"labels":["EVA · Flange Zipper","PE · Flange Zipper","PP · Flange Zipper","PVC · Flange Zipper","PLA · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-string":{"images":["photo-43","photo-27","photo-38"],"labels":["PE · String Zipper","PP · String Zipper","PLA · String Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."}};
 window.ZIPAX_STUDIO_CONFIG={"submission":{"provider":"formsubmit","endpoint":"https://formsubmit.co/ajax/guobicheng1630@gmail.com","recipient":"guobicheng1630@gmail.com","verified":true},"clientPortalUrl":"","passportPortalUrl":"","aiEndpoint":""};
 window.ZIPAX_ZH={
@@ -2088,7 +2098,7 @@ window.ZIPAX_STUDIO_MODEL = (() => {
     width: 180, height: 250, thickness: 80, quantity: 1000,
     bodyColor: '#ffffff', finish: 'confirm', printing: 'logo', application: '', notes: '', brandColorNote: '', assistance: true,
     resealable: { subtype: 'single', perforation: false, tactile: false, lipColor: '#e5edf1', lipLine: false, lipLineColor: '#dc1327', zipperColor: '#75b5c5' },
-    slider: { subtype: 'standard', sliderColor: '#ffffff', zipperColor: '#75b5c5' },
+    slider: { subtype: 'standard', position: 'top', sliderColor: '#ffffff', zipperColor: '#75b5c5' },
     logo: { mode: 'text', brand: 'YOUR BRAND', tagline: '', template: 'wordmark', font: 'sans', weight: '600', color: '#041b3e', size: 38, x: 50, y: 47, scale: 70, align: 'center', data: '', filename: '' }
   });
   function materials() { return ['PE','PP','compostable']; }
@@ -2101,7 +2111,7 @@ window.ZIPAX_STUDIO_MODEL = (() => {
       r.closure={subtype:d.resealable.subtype,zipperPerforationRequested:d.resealable.perforation,tactileLineRequested:d.resealable.tactile,
         lipColor:d.resealable.lipColor,lipLine:d.resealable.lipLine,zipperColor:d.resealable.zipperColor};
       if(d.resealable.lipLine)r.closure.lipLineColor=d.resealable.lipLineColor;
-    } else r.closure={subtype:d.slider.subtype,sliderColor:d.slider.sliderColor,zipperColor:d.slider.zipperColor,waterproofRequested:d.slider.subtype==='waterproof'};
+    } else r.closure={subtype:d.slider.subtype,position:d.slider.position,sliderColor:d.slider.sliderColor,zipperColor:d.slider.zipperColor,waterproofRequested:d.slider.subtype==='waterproof'};
     if(d.printing!=='none'&&d.logo.mode!=='none') {
       const l=d.logo;
       r.logo={mode:l.mode,xPercent:l.x,yPercent:l.y,scalePercent:l.scale};
@@ -2121,6 +2131,7 @@ window.ZIPAX_STUDIO_MODEL = (() => {
     if(!hex(d.bodyColor)||!hex(c?.zipperColor))e.push('color');
     if(d.bagType==='resealable'&&(!hex(c.lipColor)||(c.lipLine&&!hex(c.lipLineColor))))e.push('color');
     if(d.bagType==='slider'&&!hex(c.sliderColor))e.push('color');
+    if(d.bagType==='slider'&&!['top','body'].includes(c.position))e.push('position');
     if(d.printing!=='none'&&d.logo.mode==='text'&&(!d.logo.brand.trim()||!hex(d.logo.color)))e.push('logo');
     if(d.printing!=='none'&&d.logo.mode==='upload'&&!/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(d.logo.data))e.push('logo');
     return [...new Set(e)];
@@ -2152,6 +2163,7 @@ window.ZIPAX_STUDIO_MODEL = (() => {
       if(key.endsWith('Color')&&hex(v))d[type][key]=v;
       else if(typeof d[type][key]==='boolean'&&typeof v==='boolean')d[type][key]=v;
       else if(key==='subtype'&&(type==='resealable'?['single','double']:['standard','waterproof']).includes(v))d[type][key]=v;
+      else if(key==='position'&&['top','body'].includes(v))d[type][key]=v;
     }
     const l=raw.logo||{};
     for(const [k,list] of Object.entries({mode:['none','text','upload'],template:['wordmark','monogram','badge'],font:['sans','serif','mono'],weight:['400','600','800'],align:['left','center','right']}))if(list.includes(l[k]))d.logo[k]=l[k];
@@ -2161,7 +2173,29 @@ window.ZIPAX_STUDIO_MODEL = (() => {
     if(typeof l.data==='string'&&l.data.length<4000000&&/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(l.data))d.logo.data=l.data;
     return d;
   }
-  return {defaults,materials,active,errors,fromProduct,restore,clone};
+  function geometry(d) {
+    const ratio=Math.min(2.7,Math.max(.4,Number(d.width)/Number(d.height)||.72));
+    const h=ratio>1?320/ratio:390,w=ratio>1?320:390*ratio,x=(500-w)/2,y=70+(390-h)/2,bottom=y+h;
+    const r=d.bagType==='resealable',lip=28;
+    const zipY=y+(r?lip+8:d.slider.position==='body'?Math.max(34,h*.22):8);
+    const bodyY=zipY+(r&&d.resealable.subtype==='double'?20:10);
+    return {x,y,w,h,bottom,lip,zipY,bodyY,bodyH:bottom-bodyY};
+  }
+  function logoLayout(d) {
+    const {x,w,bodyY,bodyH}=geometry(d),l=d.logo;
+    const scale=Math.max(.2,Math.min(1,l.scale/100)),maxW=w*.85*scale,maxH=Math.min(bodyH*.6,maxW*.55);
+    let aspect=240/132;
+    // Uploaded artwork is stored as PNG. Read its actual proportions, including older drafts.
+    if(l.mode==='upload'&&l.data.startsWith('data:image/png;base64,'))try{
+      const bytes=atob(l.data.split(',')[1].slice(0,44));
+      const n=i=>((bytes.charCodeAt(i)*16777216)+(bytes.charCodeAt(i+1)<<16)+(bytes.charCodeAt(i+2)<<8)+bytes.charCodeAt(i+3));
+      const iw=n(16),ih=n(20);if(iw>0&&ih>0)aspect=iw/ih;
+    }catch{}
+    const boxW=Math.min(maxW,maxH*aspect),boxH=boxW/aspect;
+    const availableX=Math.max(0,w-16-boxW),availableY=Math.max(0,bodyH-24-boxH);
+    return {boxW,boxH,availableX,availableY,lx:x+8+availableX*l.x/100,ly:bodyY+12+availableY*l.y/100};
+  }
+  return {defaults,materials,active,errors,fromProduct,restore,clone,geometry,logoLayout};
 })();
 
 function studioLink(id=''){const query=id?'?product='+encodeURIComponent(id):'';return location.protocol==='file:'?'#studio'+query:new URL('studio/'+query,document.baseURI).href;}
@@ -2180,7 +2214,7 @@ const st=(en,zh)=>{
 const stm=(en,zh)=>translatePhrase(st(en,zh));
 let studioDraft=SM.defaults(),studioTab='bag',studioLoaded=false,studioLogoBusy=false,studioLastFocus=null,studioRequestKind='quote',studioSending=false;
 const studioDraftKey='zipax-studio-draft-v1';
-const studioNames={resealable:st('Resealable Bag','自封袋'),slider:st('Slider Zipper Bag','滑块拉链袋'),single:st('Single-Zip','单拉链'),double:st('Double-Zip','双拉链'),standard:st('Standard','普通款'),waterproof:st('Waterproof requirement','防水需求款'),recommend:st('Ask ZIPAX to recommend','请 ZIPAX 推荐'),compostable:st('Compostable material','可堆肥材料'),clear:st('Transparent','透明'),tinted:st('Tinted','着色'),confirm:st('Material finish','随材料效果'),none:st('No printing','无印刷'),logo:st('Logo printing','Logo 印刷'),full:st('Full artwork','整版设计'),advise:st('Please advise','请协助确认')};
+const studioNames={resealable:st('Resealable Bag','自封袋'),slider:st('Slider Zipper Bag','滑块拉链袋'),top:st('At the top','顶部'),body:st('On the bag body','袋身'),single:st('Single-Zip','单拉链'),double:st('Double-Zip','双拉链'),standard:st('Standard','普通款'),waterproof:st('Waterproof requirement','防水需求款'),recommend:st('Ask ZIPAX to recommend','请 ZIPAX 推荐'),compostable:st('Compostable material','可堆肥材料'),clear:st('Transparent','透明'),tinted:st('Tinted','着色'),confirm:st('Material finish','随材料效果'),none:st('No printing','无印刷'),logo:st('Logo printing','Logo 印刷'),full:st('Full artwork','整版设计'),advise:st('Please advise','请协助确认')};
 function studioGet(path){return path.split('.').reduce((o,k)=>o[k],studioDraft);}
 function studioSet(path,v){const a=path.split('.');if(a.length===1)studioDraft[a[0]]=v;else studioDraft[a[0]][a[1]]=v;}
 function studioInput(path,type='text',extra=''){return `<input data-design="${path}" type="${type}" value="${esc(studioGet(path))}" ${extra}>`;}
@@ -2188,8 +2222,10 @@ function studioSelect(path,choices){return `<select data-design="${path}">${choi
 function studioField(label,control,hint='',cls=''){return `<label class="studio-field ${cls}"><span>${label}</span>${control}${hint?`<small>${hint}</small>`:''}</label>`;}
 function studioCheck(path,label){return `<label class="studio-check"><input type="checkbox" data-design="${path}" ${studioGet(path)?'checked':''}><span>${label}</span></label>`;}
 function studioColor(path,label){const value=studioGet(path);return `<div class="studio-color-field"><span>${label}</span><div class="studio-color-inputs"><input type="color" data-design="${path}" value="${value}" aria-label="${esc(label)}"><input type="text" data-design="${path}" value="${value}" pattern="#[0-9A-Fa-f]{6}" maxlength="7" aria-label="${esc(label)} HEX" required></div><div class="studio-swatches" role="group" aria-label="${esc(label)}">${['#ffffff','#041b3e','#dc1327','#75b5c5','#b6c6b2','#e8d7bb'].map(c=>`<button type="button" data-swatch="${c}" data-color-path="${path}" style="--swatch:${c}" aria-label="${esc(label)} ${c}"></button>`).join('')}</div></div>`;}
+function studioSliderPositionField(){return studioField(st('Zipper & slider position','拉链与拉头位置'),studioSelect('slider.position',['top','body'].map(v=>[v,studioNames[v]])),'','wide');}
 function studioBagFields(){return `<div class="studio-field-grid">
 ${studioField(st('Bag format','袋型'),studioSelect('bagType',[['resealable',studioNames.resealable],['slider',studioNames.slider]]),'','wide')}
+${studioDraft.bagType==='slider'?studioSliderPositionField():''}
 ${studioField(st('Material request','材料需求'),studioSelect('material',SM.materials(studioDraft.bagType).map(v=>[v,studioNames[v]||v])),studioMaterialDescription(studioDraft.material),'wide')}
 ${studioField(st('Width · mm','宽度 · mm'),studioInput('width','number','min="1" step="any" required'))}
 ${studioField(st('Height · mm','高度 · mm'),studioInput('height','number','min="1" step="any" required'))}
@@ -2204,6 +2240,7 @@ ${studioCheck('assistance',st('I would like ZIPAX to help confirm my specificati
 </div>`;}
 function studioClosureFields(){const r=studioDraft.bagType==='resealable';return `<div class="studio-field-grid">
 ${studioField(st('Closure type','封口类型'),studioSelect(r?'resealable.subtype':'slider.subtype',(r?['single','double']:['standard','waterproof']).map(v=>[v,studioNames[v]])),'','wide')}
+${!r?studioSliderPositionField():''}
 ${r?`${studioCheck('resealable.perforation',st('Zipper perforation required','需要拉链点断'))}${studioCheck('resealable.tactile',st('Tactile line required','需要手感线'))}<p class="studio-help wide">${st('When selected, fine tactile lines appear along the bag opening, spaced to fit the lip. Perforation details are confirmed from a sample.','勾选手感线后，袋口唇边会显示细线，数量与间距随空间调整。拉链点断细节按样品确认。')}</p>${studioColor('resealable.lipColor',st('Lip colour','唇边颜色'))}${studioColor('resealable.zipperColor',st('Zipper-track colour','拉链条颜色'))}${studioCheck('resealable.lipLine',st('Lip decorative line','唇边装饰线条'))}${studioDraft.resealable.lipLine?studioColor('resealable.lipLineColor',st('Lip-line colour','唇边线条颜色')):''}`:`${studioColor('slider.sliderColor',st('Slider colour','拉头颜色'))}${studioColor('slider.zipperColor',st('Zipper-track colour','拉链条颜色'))}<p class="studio-help wide">${st('The standard slider is smaller; the waterproof-request slider is larger. The top opening is concealed in this front view. Actual geometry and colour options require sample approval.','普通款拉头较小，防水需求款拉头较大；普通款上方孔在此正视图中被遮挡。具体结构与颜色范围以样品确认为准。')}</p>${studioDraft.slider.subtype==='waterproof'?`<p class="studio-help wide">${st('Waterproof is a requested function, not a certified rating. Performance requires the agreed structure, samples and testing.','防水为功能需求，不代表认证等级；性能需结合实际结构、样品与测试确认。')}</p>`:''}`}
 <p class="studio-help wide">${st('Screen colours may differ from film and print. Final colours follow the approved sample.','屏幕颜色与材料、印刷效果可能存在差异，最终以确认样品为准。')}</p>
 ${studioField(st('Brand colour / print notes','品牌色 / 印刷颜色备注'),studioInput('brandColorNote','text','maxlength="500"'),'','wide')}
@@ -2213,7 +2250,7 @@ ${studioField(st('Add your identity','添加品牌标记'),studioSelect('logo.mo
 ${studioDraft.printing==='none'?`<p class="studio-help wide">${st('Printing is off. Your logo settings are kept as a draft but are not included in the current design.','当前选择无印刷。Logo 设置可保留为草稿，但不会包含在本次设计中。')}</p>`:''}
 ${l.mode==='upload'?`<label class="studio-upload wide">${st('Choose PNG, JPG or WebP','选择 PNG、JPG 或 WebP')}<input id="studio-logo-file" type="file" accept="image/png,image/jpeg,image/webp"><small>${st('Up to 5 MB. Transparent backgrounds are retained.','最大 5 MB，保留透明背景。')}</small></label><p class="studio-help wide" id="studio-logo-status" role="status" data-no-i18n>${esc(l.filename)}</p>`:''}
 ${l.mode==='text'?`${studioField(st('Brand name','品牌名称'),studioInput('logo.brand','text','maxlength="40" required'),'','wide')}${studioField(st('Short tagline','简短标语'),studioInput('logo.tagline','text','maxlength="60"'),'','wide')}${studioField(st('Template','模板'),studioSelect('logo.template',[['wordmark',st('Wordmark','文字标记')],['monogram',st('Monogram','字母组合')],['badge',st('Simple badge','简洁图形组合')]]))}${studioField(st('Typeface','字体'),studioSelect('logo.font',[['sans',st('Modern sans','简洁无衬线')],['serif',st('Classic serif','经典衬线')],['mono',st('Monospace','等宽字体')]]))}${studioField(st('Text size','字号'),studioInput('logo.size','range','min="14" max="64" step="1"'))}${studioField(st('Weight','字重'),studioSelect('logo.weight',[['400',st('Regular','常规')],['600',st('Semibold','中粗')],['800',st('Bold','粗体')]]))}${studioColor('logo.color',st('Logo colour','Logo 颜色'))}${studioField(st('Text alignment','文字对齐'),studioSelect('logo.align',[['left',st('Left','左对齐')],['center',st('Centre','居中')],['right',st('Right','右对齐')]]))}`:''}
-${l.mode!=='none'?`${studioField(st('Horizontal position','水平位置'),studioInput('logo.x','range','min="0" max="100" step="1"'))}${studioField(st('Vertical position','垂直位置'),studioInput('logo.y','range','min="0" max="100" step="1"'))}${studioField(st('Logo scale','Logo 大小'),studioInput('logo.scale','range','min="20" max="100" step="1"'),'','wide')}<div class="studio-inline-actions wide"><button type="button" data-studio-action="center">${st('Centre logo','一键居中')}</button><button type="button" data-studio-action="restore-logo">${st('Reset position','恢复默认位置')}</button><button type="button" data-studio-action="remove-logo">${st('Remove logo','删除 Logo')}</button></div><p class="studio-help wide">${st('Drag the logo in the preview, or use these position controls.','可在预览中拖动 Logo，也可使用位置控制。')}</p>`:''}
+${l.mode!=='none'?`${studioField(st('Horizontal position','水平位置'),studioInput('logo.x','range','min="0" max="100" step="1"'),'','wide')}${studioField(st('Vertical position','垂直位置'),studioInput('logo.y','range','min="0" max="100" step="1"'),'','wide')}${studioField(st('Logo scale','Logo 大小'),studioInput('logo.scale','range','min="20" max="100" step="1"'),'','wide')}<div class="studio-inline-actions wide"><button type="button" data-studio-action="center">${st('Centre logo','一键居中')}</button><button type="button" data-studio-action="restore-logo">${st('Reset position','恢复默认位置')}</button><button type="button" data-studio-action="remove-logo">${st('Remove logo','删除 Logo')}</button></div><p class="studio-help wide">${st('Drag the logo in the preview, or use these position controls.','可在预览中拖动 Logo，也可使用位置控制。')}</p>`:''}
 ${studioField(st('Project name','项目名称'),studioInput('name','text','maxlength="100"'),'','wide')}
 ${studioField(st('Additional requirements','补充需求'),`<textarea data-design="notes" maxlength="3000" rows="3">${esc(studioDraft.notes)}</textarea>`,'','wide')}
 </div>`;}
@@ -2229,19 +2266,19 @@ function studioTactileLines(x,y,width,lipHeight,decorativeLine){
 }
 function studioSvg(d,interactive=true){
  const clipId=interactive?'studio-preview-clip':'studio-static-clip';
- const ratio=Math.min(2.7,Math.max(.4,Number(d.width)/Number(d.height)||.72)),h=ratio>1?320/ratio:390,w=ratio>1?320:390*ratio,x=(500-w)/2,y=70+(390-h)/2,bottom=y+h;
- const r=d.bagType==='resealable',c=r?d.resealable:d.slider,lip=28,zipY=y+lip+8,bodyY=zipY+(r&&c.subtype==='double'?20:10),bodyH=bottom-bodyY;
+ const {x,y,w,h,bottom,lip,zipY,bodyY,bodyH}=SM.geometry(d);
+ const r=d.bagType==='resealable',c=r?d.resealable:d.slider;
  const validColor=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#ffffff';
  let logo=''; const l=d.logo,font={sans:'Arial, sans-serif',serif:'Georgia, serif',mono:'monospace'}[l.font]||'Arial, sans-serif';
  if(d.printing!=='none'&&l.mode!=='none'){
-  const scale=Math.max(.2,Math.min(1,l.scale/100)),boxW=w*.85*scale,boxH=Math.min(bodyH*.6,boxW*.55),lx=x+8+(w-16-boxW)*(l.x/100),ly=bodyY+12+(bodyH-24-boxH)*(l.y/100);
+  const {boxW,boxH,lx,ly}=SM.logoLayout(d);
   let mark='';
-  if(l.mode==='upload'&&/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(l.data))mark=`<image href="${l.data}" x="0" y="0" width="240" height="132" preserveAspectRatio="xMidYMid meet"/>`;
+  if(l.mode==='upload'&&/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(l.data))mark=`<image href="${l.data}" x="0" y="0" width="${boxW}" height="${boxH}" preserveAspectRatio="xMidYMid meet"/>`;
   else if(l.mode==='text'){
    const align=l.align==='left'?{x:8,a:'start'}:l.align==='right'?{x:232,a:'end'}:{x:120,a:'middle'},size=Math.min(l.size,215/Math.max(1,[...l.brand].length)*1.45),name=l.template==='monogram'?[...l.brand.replace(/\s/g,'')].slice(0,2).join(''):l.brand;
    mark=`${l.template==='badge'?'<rect x="5" y="12" width="230" height="106" rx="53" fill="none" stroke="currentColor" stroke-width="1.8"/>':''}<text x="${align.x}" y="${l.tagline?66:78}" text-anchor="${align.a}" font-family="${font}" font-size="${l.template==='monogram'?64:size}" font-weight="${l.weight}" fill="currentColor">${esc(name)}</text>${l.tagline?`<text x="${align.x}" y="92" text-anchor="${align.a}" font-family="${font}" font-size="${Math.min(12,215/Math.max(1,[...l.tagline].length))}" fill="currentColor">${esc(l.tagline)}</text>`:''}`;
   }
-  logo=`<g ${interactive?'data-logo-drag tabindex="0" role="img" aria-label="'+stm('Move your logo with the position controls or drag it','可拖动 Logo，或使用位置控制')+'"':''} transform="translate(${lx} ${ly})" style="color:${validColor(l.color)};${interactive?'cursor:grab;touch-action:none':''}"><svg width="${boxW}" height="${boxH}" viewBox="0 0 240 132">${mark}</svg></g>`;
+  logo=`<g ${interactive?'data-logo-drag tabindex="0" role="img" aria-label="'+stm('Move your logo with the position controls or drag it','可拖动 Logo，或使用位置控制')+'"':''} transform="translate(${lx} ${ly})" style="color:${validColor(l.color)};${interactive?'cursor:grab;touch-action:none':''}"><svg width="${boxW}" height="${boxH}" viewBox="0 0 ${l.mode==='upload'?boxW+' '+boxH:'240 132'}">${mark}</svg></g>`;
  }
  const film=d.material==='PP'?{alpha:.07,haze:.025,blur:.12,gloss:.72,edge:'#7593a0'}:d.material==='compostable'?{alpha:.37,haze:.22,blur:1.6,gloss:.16,edge:'#a1aa9c'}:{alpha:.18,haze:.08,blur:.65,gloss:.36,edge:'#8fa4ac'};
  const finish=SM.active(d).finish,opacity=finish==='tinted'?Math.max(.52,film.alpha):finish==='clear'?film.alpha*.78:film.alpha;
@@ -2266,7 +2303,7 @@ function studioSvg(d,interactive=true){
  <g fill="#607685" font-family="Arial, sans-serif" font-size="11"><path d="M${x} ${bottom+42}H${x+w}M${x} ${bottom+37}V${bottom+47}M${x+w} ${bottom+37}V${bottom+47}" stroke="#9baeb7"/><text x="250" y="${bottom+60}" text-anchor="middle">${esc(d.width)} mm</text><path d="M${x-22} ${y}V${bottom}M${x-27} ${y}H${x-17}M${x-27} ${bottom}H${x-17}" stroke="#9baeb7"/><text x="${x-34}" y="${y+h/2}" text-anchor="middle" transform="rotate(-90 ${x-34} ${y+h/2})">${esc(d.height)} mm</text></g></svg>`;
 }
 function studioSummaryRows(){const a=SM.active(studioDraft),l=a.logo,r=a.bagType==='resealable';const yes=st('Yes','有'),no=st('No','无');return [
- [st('Project','项目'),a.projectId],[st('Project name','项目名称'),a.projectName||'—'],[st('Source product','来源产品'),a.sourceProduct||'—'],[st('Bag format','袋型'),studioNames[a.bagType]],[st('Closure','封口'),studioNames[a.closure.subtype]],
+ [st('Project','项目'),a.projectId],[st('Project name','项目名称'),a.projectName||'—'],[st('Source product','来源产品'),a.sourceProduct||'—'],[st('Bag format','袋型'),studioNames[a.bagType]],[st('Closure','封口'),studioNames[a.closure.subtype]],...(!r?[[st('Zipper & slider position','拉链与拉头位置'),studioNames[a.closure.position]]]:[]),
  [st('Material request','材料需求'),studioNames[a.materialRequest]||a.materialRequest],[st('Dimensions','尺寸'),`${a.widthMm} × ${a.heightMm} mm`],
  [st('Single-layer film','单层膜厚'),`${a.singleLayerFilmThicknessUm} μm`],[st('Quantity','数量'),String(a.quantity)],[st('Bag body','袋身颜色'),a.bodyColor],
  ...r?[[st('Zipper perforation','拉链点断'),a.closure.zipperPerforationRequested?yes:no],[st('Tactile line','手感线'),a.closure.tactileLineRequested?yes:no],[st('Lip colour','唇边颜色'),a.closure.lipColor],[st('Lip decorative line','唇边装饰线条'),a.closure.lipLine?yes:no],...(a.closure.lipLine?[[st('Lip-line colour','唇边线条颜色'),a.closure.lipLineColor]]:[])]:[[st('Slider colour','拉头颜色'),a.closure.sliderColor]],
@@ -2306,7 +2343,7 @@ const studioRequestNames={quote:st('Design enquiry','设计询价'),sample:st('S
 function studioRequestDialog(kind){const manufacturing=kind.startsWith('manufacturing'),launch=kind==='launch';return `<dialog id="studio-request" class="studio-dialog" aria-labelledby="studio-request-title"><div class="dialog-head"><span class="eyebrow">ZIPAX STUDIO</span><button class="icon-button" data-studio-close aria-label="${st('Close request','关闭申请')}">×</button></div><div class="studio-dialog-content"><span class="studio-request-id" data-no-i18n>${esc(studioDraft.id)}</span><h2 id="studio-request-title">${studioRequestNames[kind]}</h2><p>${st('Send your requirements to ZIPAX. We will review them before discussing a quotation, samples or access.','将需求发送给 ZIPAX，经过核对后再沟通报价、样品或访问授权。')}</p><form id="studio-request-form"><div class="studio-field-grid">
  ${studioField(st('Your name','您的姓名'),'<input name="name" autocomplete="name" maxlength="100" required>')}${studioField(st('Company / brand','公司 / 品牌'),'<input name="company" autocomplete="organization" maxlength="150" required>')}
  ${studioField(st('Email','电子邮箱'),'<input name="email" type="email" autocomplete="email" maxlength="200" required>','','wide')}
- ${studioField(st('Country / region','国家 / 地区'),'<input name="country" autocomplete="country-name" maxlength="100" required>')}${studioField(st('Phone / WhatsApp (optional)','电话 / WhatsApp（选填）'),'<input name="phone" type="tel" autocomplete="tel" maxlength="60">')}
+ ${studioField(st('Country / region','国家 / 地区'),studioCountrySelect())}${studioField(st('Phone / WhatsApp (optional)','电话 / WhatsApp（选填）'),'<input name="phone" type="tel" autocomplete="tel" maxlength="60">')}
  ${studioField(st('Customer / previous order reference (optional)','客户 / 历史订单编号（选填）'),'<input name="customerReference" maxlength="150">','','wide')}
  ${launch?`<label class="studio-check"><input type="checkbox" name="waiverReview"><span>${st('Please review my existing-client service-fee waiver eligibility.','请核实我的老客户服务费减免资格。')}</span></label><p class="studio-help wide">${st('A request does not grant a waiver. ZIPAX confirms eligibility, scope and separate sample, product and delivery charges.','申请不代表已获得减免；资格、范围及样品、产品、运费由 ZIPAX 分别确认。')}</p>`:''}
  ${manufacturing?`${studioField(st('Expected production needs','预计生产需求'),'<textarea name="productionNeeds" rows="2" maxlength="1000" required></textarea>','','wide')}${studioField(st('Target start date','计划投入时间'),'<input name="plannedStart" maxlength="150">')}${studioField(st('Existing equipment','已有设备情况'),'<input name="existingEquipment" maxlength="300">')}`:''}
@@ -2323,8 +2360,8 @@ function studioOpenRequest(kind,trigger){
  if(['quote','sample'].includes(kind)&&!studioValidate())return;
  if(kind==='launch'&&!document.querySelector('[name="launch-service"]:checked')){studioStatus(stm('Select at least one Launch Kit service.','请至少选择一项 Launch Kit 服务。'));return;}
  studioLastFocus=trigger;studioRequestKind=kind;$('studio-request')?.remove();document.body.insertAdjacentHTML('beforeend',studioRequestDialog(kind));
- studioUpdateRequestSummary();localizeUI($('studio-request'));$('studio-request').showModal();
- $('studio-request').addEventListener('close',()=>studioLastFocus?.focus({preventScroll:true}),{once:true});
+ studioUpdateRequestSummary();localizeUI($('studio-request'));$('studio-request').showModal();studioEnhanceControls();
+ $('studio-request').addEventListener('close',()=>{studioClosePopover();studioLastFocus?.focus({preventScroll:true});},{once:true});
  $('studio-request-form').addEventListener('change',studioUpdateRequestSummary);$('studio-request-form').addEventListener('submit',studioSubmitRequest);
 }
 function studioLocked(kind,trigger){studioLastFocus=trigger;$('studio-access-dialog')?.remove();document.body.insertAdjacentHTML('beforeend',`<dialog id="studio-access-dialog" class="studio-dialog" aria-labelledby="studio-access-title"><div class="dialog-head"><span class="eyebrow">ZIPAX / CLIENT ACCESS</span><button class="icon-button" data-studio-close aria-label="${st('Close','关闭')}">×</button></div><div class="studio-dialog-content"><h2 id="studio-access-title">${kind==='passport'?'ZIPAX Passport':st('Client material library','客户材料资料库')}</h2><p>${st('This protected area is not yet open. Account verification, customer-specific permissions and private file storage must be connected before client documents are made available.','受保护资料区尚未开放。完成身份验证、客户专属权限与私人文件存储接入后，才会开放客户文件。')}</p><div class="studio-locked-empty">${st('No authorised records are available in this browser.','此浏览器中暂无已授权档案。')}</div><button class="button" data-studio-access-request>${st('Request access from ZIPAX','向 ZIPAX 申请访问')}</button></div></dialog>`);localizeUI($('studio-access-dialog'));$('studio-access-dialog').showModal();$('studio-access-dialog').addEventListener('close',()=>studioLastFocus?.focus({preventScroll:true}),{once:true});}
@@ -2334,8 +2371,8 @@ function studioValidate(){
  if(invalid){studioSetWorkspaceView('designer');studioSetMobilePane('settings');if(studioTab==='summary'){studioTab=$('studio-panel').getAttribute('aria-labelledby').replace('studio-tab-','');form.hidden=false;$('studio-review').hidden=true;document.querySelectorAll('[data-studio-tab]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.studioTab===studioTab));b.tabIndex=b.dataset.studioTab===studioTab?0:-1;});}invalid.focus();invalid.reportValidity();return false;}
  const e=SM.errors(studioDraft);if(!e.length)return true;
  studioStatus(stm('Please check dimensions, quantity, colours and the logo before continuing.','请检查尺寸、数量、颜色及 Logo，再继续操作。'));
- studioSetWorkspaceView('designer');studioSetMobilePane('settings');studioTab=e[0]==='logo'?'brand':e[0]==='subtype'?'closure':'bag';studioRenderSettings();
- const path=e[0]==='logo'?'logo.brand':e[0]==='subtype'?studioDraft.bagType+'.subtype':e[0];const input=document.querySelector(`[data-design="${path}"]`);if(input){input.focus();input.reportValidity();}
+ studioSetWorkspaceView('designer');studioSetMobilePane('settings');studioTab=e[0]==='logo'?'brand':['subtype','position'].includes(e[0])?'closure':'bag';studioRenderSettings();
+ const path=e[0]==='logo'?'logo.brand':['subtype','position'].includes(e[0])?studioDraft.bagType+'.'+e[0]:e[0];const input=document.querySelector(`[data-design="${path}"]`);if(input){input.focus();input.reportValidity();}
  return false;
 }
 function studioStatus(text){const el=$('studio-status');if(el)el.textContent=text;}
@@ -2343,7 +2380,7 @@ function studioRenderSettings(){studioClosePopover();if(!$('studio-panel'))retur
 function studioRefresh(replacePreview=true){
  if(!$('studio-preview'))return;
  if(replacePreview)$('studio-preview').innerHTML=studioSvg(studioDraft);
- $('studio-preview-type').textContent=studioNames[studioDraft[studioDraft.bagType].subtype];if($('studio-preview-material'))$('studio-preview-material').textContent=translatePhrase(studioDraft.material==='compostable'?studioNames.compostable:studioDraft.material)+' · '+translatePhrase(studioMaterialFinish(studioDraft.material));
+ $('studio-preview-type').textContent=translatePhrase(studioNames[studioDraft[studioDraft.bagType].subtype])+(studioDraft.bagType==='slider'?' · '+translatePhrase(studioNames[studioDraft.slider.position]):'');if($('studio-preview-material'))$('studio-preview-material').textContent=translatePhrase(studioDraft.material==='compostable'?studioNames.compostable:studioDraft.material)+' · '+translatePhrase(studioMaterialFinish(studioDraft.material));
  $('studio-summary').innerHTML=studioSummaryRows().map(([k,v])=>`<div><dt>${esc(translatePhrase(k))}</dt><dd data-no-i18n>${esc(translatePhrase(v))}</dd></div>`).join('');
  $('studio-launch-project').textContent=studioDraft.id+(studioDraft.name?' · '+studioDraft.name:'');if($('studio-workspace-project'))$('studio-workspace-project').textContent=studioDraft.name||studioDraft.id;localizeUI($('studio-preview-type'));
 }
@@ -2415,7 +2452,7 @@ function studioInstallAssistant(){if($('studio-chat-open'))return;const b=docume
 function studioRouteUpdate(){studioClosePopover();const inStudio=Boolean(document.querySelector('.studio-page'));document.body.classList.toggle('studio-active',inStudio);if(!inStudio){$('studio-chat')?.remove();$('studio-chat-open')?.remove();return;}studioInstallAssistant();initStudio();studioWorkspaceInit();}
 function studioScroll(section){studioSetWorkspaceView(section,{focus:true});}
 let studioDrag=null;
-document.addEventListener('pointerdown',e=>{const target=e.target.closest('[data-logo-drag]');if(!target||!e.target.closest('#studio-preview'))return;e.preventDefault();const svg=target.ownerSVGElement,b=svg.getBoundingClientRect(),ratio=Math.min(2.7,Math.max(.4,Number(studioDraft.width)/Number(studioDraft.height)||.72)),h=ratio>1?320/ratio:390,w=ratio>1?320:390*ratio,bodyH=h-(studioDraft.bagType==='resealable'&&studioDraft.resealable.subtype==='double'?56:46),boxW=w*.85*(studioDraft.logo.scale/100),boxH=Math.min(bodyH*.6,boxW*.55);studioDrag={target,px:e.clientX,py:e.clientY,x:studioDraft.logo.x,y:studioDraft.logo.y,units:1/(svg.getScreenCTM()?.a||b.width/500),availableX:Math.max(1,w-16-boxW),availableY:Math.max(1,bodyH-24-boxH),transform:target.getAttribute('transform')};target.setPointerCapture(e.pointerId);});
+document.addEventListener('pointerdown',e=>{const target=e.target.closest('[data-logo-drag]');if(!target||!e.target.closest('#studio-preview'))return;e.preventDefault();const svg=target.ownerSVGElement,b=svg.getBoundingClientRect(),layout=SM.logoLayout(studioDraft);studioDrag={target,px:e.clientX,py:e.clientY,x:studioDraft.logo.x,y:studioDraft.logo.y,units:1/(svg.getScreenCTM()?.a||b.width/500),availableX:Math.max(1,layout.availableX),availableY:Math.max(1,layout.availableY),transform:target.getAttribute('transform')};target.setPointerCapture(e.pointerId);});
 document.addEventListener('pointermove',e=>{if(!studioDrag)return;const d=studioDrag,dx=(e.clientX-d.px)*d.units,dy=(e.clientY-d.py)*d.units;studioDraft.logo.x=Math.round(Math.max(0,Math.min(100,d.x+dx/d.availableX*100)));studioDraft.logo.y=Math.round(Math.max(0,Math.min(100,d.y+dy/d.availableY*100)));const base=d.transform.match(/translate\(([-\d.]+) ([-\d.]+)\)/);if(base)d.target.setAttribute('transform',`translate(${Number(base[1])+(studioDraft.logo.x-d.x)*d.availableX/100} ${Number(base[2])+(studioDraft.logo.y-d.y)*d.availableY/100})`);for(const p of ['x','y']){const el=document.querySelector(`[data-design="logo.${p}"]`);if(el)el.value=studioDraft.logo[p];}studioRefresh(false);});
 for(const event of ['pointerup','pointercancel'])document.addEventListener(event,()=>{if(studioDrag){studioDrag=null;studioRefresh();}});
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-studio-tab]')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const tabs=['bag','closure','brand','summary'];studioTab=tabs[(tabs.indexOf(studioTab)+(e.key==='ArrowRight'?1:3))%4];studioRenderSettings();$('studio-tab-'+studioTab).focus();}if(e.target.closest('[data-logo-drag]')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const key=e.key==='ArrowUp'||e.key==='ArrowDown'?'y':'x';studioDraft.logo[key]=Math.max(0,Math.min(100,studioDraft.logo[key]+(e.key==='ArrowUp'||e.key==='ArrowLeft'?-2:2)));studioRefresh();document.querySelector('[data-logo-drag]')?.focus();}});
@@ -2502,14 +2539,21 @@ window.addEventListener('zipax:language',()=>{if(document.querySelector('.studio
 
 /* Shared rounded controls, with native inputs retained as the form's source of truth. */
 let studioPopover=null,studioControlSerial=0,studioTypeahead='',studioTypeaheadAt=0;
+// Region codes from the system IANA country table; names follow browser CLDR localisation.
+const studioCountryCodes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
+function studioCountrySelect(){
+ const en=new Intl.DisplayNames(['en'],{type:'region'}),zh=new Intl.DisplayNames(['zh-Hans'],{type:'region'});
+ const countries=studioCountryCodes.map(code=>({code,en:en.of(code),zh:zh.of(code)})).sort((a,b)=>a.en.localeCompare(b.en,'en'));
+ return `<select name="country" autocomplete="country-name" data-studio-select="country" data-searchable="true" required><option value="" disabled selected>${st('Choose country / region','请选择国家 / 地区')}</option>${countries.map(c=>`<option value="${esc(c.en)}" data-search="${esc(c.code+' '+c.en+' '+c.zh+(c.code==='GB'?' UK Britain 英国':c.code==='US'?' USA America 美国':''))}">${esc(st(c.en,c.zh))}</option>`).join('')}</select>`;
+}
 const studioControlChevron='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>';
 function studioEnhanceControls(){
- document.querySelectorAll('.studio-page select[data-design]').forEach(select=>{
+ document.querySelectorAll('.studio-page select[data-design], .studio-dialog select[data-studio-select]').forEach(select=>{
   if(select.dataset.enhanced)return;
   select.dataset.enhanced='true';select.hidden=true;select.tabIndex=-1;
   const label=select.closest('label'),caption=label.querySelector(':scope > span'),hint=label.querySelector('small'),id='studio-choice-'+(++studioControlSerial);
   caption.id=id+'-label';
-  const button=document.createElement('button');button.type='button';button.className='studio-choice';button.dataset.studioChoice=select.dataset.design;
+  const button=document.createElement('button');button.type='button';button.className='studio-choice';button.dataset.studioChoice=select.dataset.design||select.dataset.studioSelect;if(select.required)button.setAttribute('aria-required','true');
   button.id=id;button.setAttribute('role','combobox');button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false');button.setAttribute('aria-labelledby',caption.id);
   if(hint){hint.id=id+'-hint';button.setAttribute('aria-describedby',hint.id);}
   button.innerHTML='<span data-choice-value data-no-i18n></span>'+studioControlChevron;select.after(button);button.querySelector('span').textContent=select.selectedOptions[0]?.textContent;
@@ -2530,7 +2574,7 @@ function studioPositionPopover(panel,trigger){
  const vw=vv?.width||innerWidth,vh=vv?.height||innerHeight,ox=vv?.offsetLeft||0,oy=vv?.offsetTop||0,margin=12,gap=8;
  const width=Math.min(vw-margin*2,Math.max(r.width,panel.classList.contains('studio-color-popover')?280:240));
  panel.style.width=width+'px';
- const below=vh+oy-r.bottom-gap-margin,above=r.top-oy-gap-margin,desired=Math.min(390,panel.scrollHeight+2),up=below<desired&&above>below;
+ const below=vh+oy-r.bottom-gap-margin,above=r.top-oy-gap-margin,desired=Math.min(390,panel.scrollHeight+2),up=below<(panel.classList.contains('studio-search-popover')?180:desired)&&above>below;
  panel.style.maxHeight=Math.max(100,Math.min(390,up?above:below))+'px';
  panel.style.left=Math.max(ox+margin,Math.min(r.left,ox+vw-width-margin))+'px';
  const height=panel.getBoundingClientRect().height;panel.style.top=(up?Math.max(oy+margin,r.top-gap-height):r.bottom+gap)+'px';
@@ -2538,17 +2582,23 @@ function studioPositionPopover(panel,trigger){
 function studioOpenChoice(trigger){
  const select=trigger.previousElementSibling;if(!(select instanceof HTMLSelectElement))return;
  if(studioPopover?.trigger===trigger){studioClosePopover();return;}studioClosePopover();
- const panel=document.createElement('div');panel.id='studio-control-popover';panel.className='studio-control-popover studio-choice-popover';panel.setAttribute('role','listbox');panel.setAttribute('aria-labelledby',trigger.getAttribute('aria-labelledby'));
+ const searchable=select.dataset.searchable==='true',panel=document.createElement('div');panel.id='studio-control-popover';panel.className='studio-control-popover studio-choice-popover'+(searchable?' studio-search-popover':'');panel.setAttribute('role',searchable?'dialog':'listbox');panel.setAttribute('aria-labelledby',trigger.getAttribute('aria-labelledby'));
  const material=select.dataset.design==='material';
- panel.innerHTML=Array.from(select.options).map((option,i)=>`<div id="studio-choice-option-${i}" class="studio-choice-option" role="option" aria-selected="${option.selected}" data-choice-index="${i}">${material?`<i class="studio-material-swatch material-${option.value}" aria-hidden="true"></i>`:''}<span><strong data-no-i18n>${esc(option.textContent)}</strong>${material?`<small>${studioMaterialFinish(option.value)}</small>`:''}</span><svg class="studio-choice-check" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10 3 3 7-7"/></svg></div>`).join('');
- document.body.append(panel);localizeUI(panel);studioPopover={type:'choice',panel,trigger,select,index:select.selectedIndex};trigger.setAttribute('aria-expanded','true');trigger.setAttribute('aria-controls',panel.id);studioPositionPopover(panel,trigger);studioHighlightChoice(select.selectedIndex);trigger.focus({preventScroll:true});
+ const choices=Array.from(select.options).map((option,i)=>option.disabled?'':`<div id="studio-choice-option-${i}" class="studio-choice-option" role="option" aria-selected="${option.selected}" data-choice-index="${i}" data-search="${esc(option.dataset.search||option.textContent)}">${material?`<i class="studio-material-swatch material-${option.value}" aria-hidden="true"></i>`:''}<span><strong data-no-i18n>${esc(option.textContent)}</strong>${material?`<small>${studioMaterialFinish(option.value)}</small>`:''}</span><svg class="studio-choice-check" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10 3 3 7-7"/></svg></div>`).join('');
+ panel.innerHTML=searchable?`<div class="studio-choice-search"><input type="search" data-choice-search role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="studio-choice-results" aria-label="${stm('Search country or region','搜索国家或地区')}" placeholder="${stm('Search country or region…','搜索国家或地区…')}" autocomplete="off"></div><div id="studio-choice-results" class="studio-choice-results" role="listbox" aria-labelledby="${trigger.getAttribute('aria-labelledby')}">${choices}</div><p class="studio-choice-empty" role="status" hidden>${stm('No matching country or region','没有匹配的国家或地区')}</p>`:choices;
+ (trigger.closest('dialog')||document.body).append(panel);localizeUI(panel);studioPopover={type:'choice',panel,trigger,select,index:select.selectedIndex,searchable};trigger.setAttribute('aria-expanded','true');trigger.setAttribute('aria-controls',panel.id);if(searchable)trigger.setAttribute('aria-haspopup','dialog');studioPositionPopover(panel,trigger);studioHighlightChoice(select.selectedIndex);(searchable?panel.querySelector('input'):trigger).focus({preventScroll:true});
 }
+function studioVisibleChoices(){return studioPopover?[...studioPopover.panel.querySelectorAll('[data-choice-index]')].filter(el=>!el.hidden):[];}
 function studioHighlightChoice(index){
- if(studioPopover?.type!=='choice')return;const p=studioPopover,options=[...p.panel.children];p.index=(index+options.length)%options.length;
- options.forEach((el,i)=>el.classList.toggle('is-active',i===p.index));const active=options[p.index];p.trigger.setAttribute('aria-activedescendant',active.id);active.scrollIntoView({block:'nearest'});
+ if(studioPopover?.type!=='choice')return;const p=studioPopover,options=studioVisibleChoices(),active=options.find(el=>Number(el.dataset.choiceIndex)===index)||options[0];
+ p.index=active?Number(active.dataset.choiceIndex):-1;
+ p.panel.querySelectorAll('[data-choice-index]').forEach(el=>el.classList.toggle('is-active',el===active));
+ const focus=p.searchable?p.panel.querySelector('input'):p.trigger;
+ if(active){focus.setAttribute('aria-activedescendant',active.id);active.scrollIntoView({block:'nearest'});}else focus.removeAttribute('aria-activedescendant');
 }
 function studioChoose(index){
- const p=studioPopover;if(p?.type!=='choice')return;const path=p.select.dataset.design;p.select.selectedIndex=index;studioClosePopover();p.select.dispatchEvent(new Event('input',{bubbles:true}));p.select.dispatchEvent(new Event('change',{bubbles:true}));
+ const p=studioPopover;if(p?.type!=='choice'||index<0)return;const path=p.select.dataset.design||p.select.dataset.studioSelect;p.select.selectedIndex=index;studioClosePopover();p.select.dispatchEvent(new Event('input',{bubbles:true}));p.select.dispatchEvent(new Event('change',{bubbles:true}));
+ if(p.trigger.hasAttribute('aria-invalid')){p.trigger.removeAttribute('aria-invalid');p.trigger.removeAttribute('aria-describedby');p.select.closest('label').querySelector('.studio-choice-error')?.remove();}
  studioSyncControls();document.querySelector(`[data-studio-choice="${path}"]`)?.focus({preventScroll:true});
 }
 function studioSyncControls(){
@@ -2568,30 +2618,43 @@ document.addEventListener('click',e=>{
  const color=e.target.closest('[data-studio-color]');if(color){studioOpenColor(color);return;}
  if(e.target.closest('[data-color-done]'))studioClosePopover(true);
 });
-document.addEventListener('pointerdown',e=>{if(studioPopover&&!studioPopover.panel.contains(e.target)&&!studioPopover.trigger.contains(e.target))studioClosePopover();},true);
+document.addEventListener('pointerdown',e=>{if(studioPopover?.panel.contains(e.target)&&e.target.closest('[data-choice-index]'))e.preventDefault();else if(studioPopover&&!studioPopover.panel.contains(e.target)&&!studioPopover.trigger.contains(e.target))studioClosePopover();},true);
 document.addEventListener('input',e=>{
- if(e.target.matches('[data-design]'))studioSyncControls();
+ if(e.target.matches('[data-design], [data-studio-select]'))studioSyncControls();
+ if(e.target.matches('[data-choice-search]')&&studioPopover?.type==='choice'){
+  const normal=value=>value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase(),q=normal(e.target.value.trim());
+  studioPopover.panel.querySelectorAll('[data-choice-index]').forEach(el=>el.hidden=!normal(el.dataset.search+' '+el.textContent).includes(q));
+  studioPopover.panel.querySelector('.studio-choice-empty').hidden=studioVisibleChoices().length>0;studioPositionPopover(studioPopover.panel,studioPopover.trigger);studioHighlightChoice(studioPopover.index);return;
+ }
  if(!e.target.matches('[data-color-channel]')||studioPopover?.type!=='color')return;
  const p=studioPopover,channels=[...p.panel.querySelectorAll('[data-color-channel]')],hex='#'+channels.map(x=>Number(x.value).toString(16).padStart(2,'0')).join('');
  channels.forEach(x=>x.nextElementSibling.value=x.value);p.panel.querySelector('.studio-color-sample').style.setProperty('--selected-color',hex);p.panel.querySelector('.studio-color-sample span').textContent=hex.toUpperCase();p.input.value=hex;p.input.dispatchEvent(new Event('input',{bubbles:true}));
 });
 document.addEventListener('keydown',e=>{
- const choice=e.target.closest('[data-studio-choice]');
- if(e.key==='Escape'&&studioPopover){e.preventDefault();studioClosePopover(true);return;}
- if(e.key==='Tab'&&studioPopover?.type==='choice'){studioClosePopover();return;}
+ const choice=e.target.closest('[data-studio-choice]'),search=e.target.matches('[data-choice-search]');
+ if(e.key==='Escape'&&studioPopover){e.preventDefault();e.stopPropagation();studioClosePopover(true);return;}
+ if(e.key==='Tab'&&studioPopover?.type==='choice'){studioClosePopover(search);return;}
  if(studioPopover?.type==='color'&&e.key==='Tab'){
   const p=studioPopover,focusable=[...p.panel.querySelectorAll('button,input')];if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===focusable.at(-1)){e.preventDefault();focusable[0].focus();}return;
  }
- if(!choice)return;
- if(['ArrowDown','ArrowUp','Home','End','Enter',' '].includes(e.key)){
-  e.preventDefault();if(!studioPopover){studioOpenChoice(choice);if(e.key==='Home')studioHighlightChoice(0);if(e.key==='End')studioHighlightChoice(studioPopover.select.options.length-1);return;}
+ if(!choice&&!search)return;
+ if((search?['ArrowDown','ArrowUp','Enter']:['ArrowDown','ArrowUp','Home','End','Enter',' ']).includes(e.key)){
+  e.preventDefault();if(!studioPopover){studioOpenChoice(choice);const options=studioVisibleChoices();if(e.key==='Home')studioHighlightChoice(Number(options[0]?.dataset.choiceIndex));if(e.key==='End')studioHighlightChoice(Number(options.at(-1)?.dataset.choiceIndex));return;}
   if(['Enter',' '].includes(e.key)){studioChoose(studioPopover.index);return;}
-  const p=studioPopover;studioHighlightChoice(e.key==='Home'?0:e.key==='End'?p.select.options.length-1:p.index+(e.key==='ArrowDown'?1:-1));
- }else if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  const p=studioPopover,options=studioVisibleChoices();if(!options.length)return;
+  const current=options.findIndex(el=>Number(el.dataset.choiceIndex)===p.index),next=e.key==='Home'?0:e.key==='End'?options.length-1:(current+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;
+  studioHighlightChoice(Number(options[next].dataset.choiceIndex));
+ }else if(choice&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
   if(!studioPopover)studioOpenChoice(choice);const now=Date.now();studioTypeahead=(now-studioTypeaheadAt<700?studioTypeahead:'')+e.key.toLocaleLowerCase();studioTypeaheadAt=now;
-  const i=[...studioPopover.select.options].findIndex(o=>o.textContent.toLocaleLowerCase().startsWith(studioTypeahead));if(i>=0)studioHighlightChoice(i);
+  const i=[...studioPopover.select.options].findIndex(o=>!o.disabled&&o.textContent.toLocaleLowerCase().startsWith(studioTypeahead));if(i>=0)studioHighlightChoice(i);
  }
 });
+document.addEventListener('invalid',e=>{
+ const select=e.target;if(!select.matches('select[data-studio-select][data-enhanced]'))return;
+ e.preventDefault();const button=select.nextElementSibling,label=select.closest('label');let error=label.querySelector('.studio-choice-error');
+ if(!error){error=document.createElement('small');error.className='studio-choice-error';error.id=button.id+'-error';label.append(error);}
+ error.textContent=stm('Please choose a country or region.','请选择国家或地区。');button.setAttribute('aria-invalid','true');button.setAttribute('aria-describedby',error.id);button.focus();
+},true);
 document.addEventListener('scroll',e=>{if(studioPopover&&!studioPopover.panel.contains(e.target))studioClosePopover();},true);
 document.addEventListener('focusin',e=>{if(studioPopover&&!studioPopover.panel.contains(e.target)&&e.target!==studioPopover.trigger)studioClosePopover();});
 window.addEventListener('resize',()=>studioClosePopover());
