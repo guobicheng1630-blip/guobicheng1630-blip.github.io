@@ -730,6 +730,54 @@ body.studio-active>.studio-chat-open{display:none!important}
 @media(max-width:450px){body.studio-active{--studio-header-height:64px}.studio-workspace-bar{padding:12px 15px 10px}#studio-workspace-title{font-size:21px}.studio-mobile-menu>span{display:none}.studio-workspace .studio-section{margin:0}.studio-workspace-foot>span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.studio-tool-menu button{transition:none}}
 @media print{body.studio-active{overflow:visible}.studio-workspace{height:auto;display:block}.studio-sidebar,.studio-workspace-bar,.studio-workspace-foot,.studio-mobile-panes{display:none}.studio-workspace-content,.studio-workspace-panel{height:auto;overflow:visible}.studio-workspace .studio-workbench{height:auto}}
+
+/* One soft-edged surface for choices, colour controls and Studio dialogs. */
+.studio-workspace .studio-field input,.studio-workspace .studio-field select,.studio-workspace .studio-field textarea{border-radius:11px}
+.studio-choice{width:100%;min-height:42px;border:1px solid #ccd7df;border-radius:11px;padding:10px 12px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-size:12px;font-weight:400;line-height:1.5;transition:border-color .15s,box-shadow .15s}
+.studio-choice>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio-choice>svg{width:17px;height:17px;flex:none;fill:none;stroke:#687c8e;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.studio-choice[aria-expanded=true]{border-color:#879ba9;box-shadow:0 0 0 3px #98adbd16;background:#fcfdfb}
+.studio-choice[aria-expanded=true]>svg{transform:rotate(180deg)}
+.studio-choice:focus-visible,.studio-color-trigger:focus-visible{outline:2px solid #7c9caf;outline-offset:3px}
+.studio-control-popover{position:fixed;z-index:90;box-sizing:border-box;background:#fffffff7;border:1px solid #dce4e3;border-radius:18px;padding:7px;box-shadow:0 14px 45px #102a4220,0 3px 10px #102a4207;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c6d2d5 transparent;backdrop-filter:blur(14px);animation:studio-pop-in .14s ease-out;color:var(--navy)}
+.studio-choice-option{display:flex;align-items:center;gap:12px;min-height:42px;padding:11px 12px;border-radius:12px;cursor:pointer;font-size:12px;line-height:1.5}
+.studio-choice-option>span{flex:1;min-width:0}
+.studio-choice-option strong{display:block;font-size:12px;font-weight:500}
+.studio-choice-option small{display:block;font-size:10px;color:#7c8c94;margin-top:3px}
+.studio-choice-option:hover,.studio-choice-option.is-active{background:#f0f4ef}
+.studio-choice-option[aria-selected=true]{background:#edf3f7}
+.studio-choice-check{width:18px;height:18px;fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;flex:none}
+.studio-choice-option[aria-selected=true] .studio-choice-check{opacity:1}
+.studio-material-swatch{width:36px;height:42px;border:1px solid #a8bac2;border-radius:5px 5px 8px 8px;position:relative;flex:none;box-shadow:inset 3px 0 5px #fff8;background:linear-gradient(100deg,#edf1ef80,#f8faf840 55%,#e0e7e455)}
+.studio-material-swatch:before{content:"";position:absolute;left:2px;right:2px;top:5px;border-top:2px solid #8faeb8}
+.studio-material-swatch:after{content:"";position:absolute;top:11px;bottom:5px;left:5px;width:3px;border-radius:50%;background:#fff8}
+.material-PP{background:linear-gradient(110deg,#fff9,#e7f1f50a 45%,#fff9);box-shadow:inset 2px 0 1px #fff,1px 1px 2px #d4dfe44d;border-color:#7b9aa9}
+.material-PP:after{background:#fff;width:2px}
+.material-compostable{background:#edf0e2db;border-color:#bac2aa;box-shadow:inset 0 0 8px #fff9}
+.material-compostable:after{background:#ffffff42;width:7px;filter:blur(2px)}
+.studio-color-trigger{height:38px;width:38px;min-width:38px;border:1px solid #cdd8dd;border-radius:11px;padding:5px;background:#fff;position:relative;flex:none}
+.studio-color-trigger:before{content:"";display:block;width:100%;height:100%;border-radius:6px;background:var(--selected-color);box-shadow:inset 0 0 0 1px #041b3e12}
+.studio-color-popover{padding:18px;max-width:310px}
+.studio-color-popover-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:15px;font-size:12px}
+.studio-color-popover-head button{width:26px;height:26px;background:#f1f4f4;border-radius:50%;font-size:18px;line-height:1}
+.studio-color-sample{height:68px;border-radius:12px;margin-bottom:18px;background:var(--selected-color);border:1px solid #041b3e12;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px}
+.studio-color-sample span{background:#ffffffeb;border-radius:5px;padding:2px 6px;font-size:11px;font-family:monospace}
+.studio-color-channel{display:flex;align-items:center;gap:12px;font-size:11px;margin:12px 0}
+.studio-color-channel>span{width:10px;color:#6b8090}
+.studio-color-channel input[type=range]{min-width:0;min-height:20px;height:20px;padding:0;flex:1;accent-color:#24455d;cursor:pointer;border:0;box-shadow:none;background:transparent}
+.studio-color-channel output{min-width:24px;text-align:right;font-variant-numeric:tabular-nums}
+.studio-color-done{margin-top:8px;padding:9px 14px;border-radius:9px;background:var(--navy);color:white;font-size:12px;width:100%}
+body.studio-active dialog{border-radius:26px;border:1px solid #dae3e6;box-shadow:0 25px 90px #041b3e30}
+body.studio-active .studio-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+body.studio-active .studio-dialog .dialog-head{flex:none}
+body.studio-active .studio-dialog-content{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b6c6cc transparent}
+body.studio-active dialog::backdrop{background:#0c233c55;backdrop-filter:blur(4px)}
+body.studio-active dialog .dialog-head{border-radius:25px 25px 0 0;background:#f7f9f6}
+body.studio-active dialog .icon-button{border-radius:50%;background:#eaf0f1}
+body.studio-active dialog input,body.studio-active dialog textarea,body.studio-active dialog .button{border-radius:11px}
+@keyframes studio-pop-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:740px){.studio-choice{font-size:15px;min-height:46px;padding:11px 12px}.studio-choice-option{min-height:48px;padding:12px}.studio-choice-option strong{font-size:14px}.studio-choice-option small{font-size:11px}.studio-control-popover{border-radius:18px}.studio-color-channel{margin:16px 0}.studio-color-trigger{width:42px;min-width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.studio-control-popover{animation:none}.studio-choice,.studio-choice>svg{transition:none}}
 </style></head>
 <body><a href="#main" class="skip">Skip to content</a><div class="utility"><div class="wrap">Resealable packaging. Thoughtfully specified.<span>For brands, businesses & distributors</span></div></div><header><div class="wrap nav"><a href="#home" class="brand" aria-label="ZIPAX home"><img src="assets/image-01.png" alt="ZIPAX"></a><nav aria-label="Main navigation"><a href="#products" data-nav="products">Our products</a><a href="studio/" data-nav="studio" data-studio-link>ZIPAX Studio</a><a href="#about" data-nav="about">About ZIPAX</a><a href="#contact" data-nav="contact">Contact</a></nav><button class="button small" data-quote aria-label="Request a quote"><span class="quote-full">Request a quote</span><span class="quote-short">Quote</span></button><div class="language-switch" role="group" aria-label="Language"><button type="button" lang="zh" data-language="zh" aria-pressed="false">中文</button><button type="button" lang="en" data-language="en" aria-pressed="true">EN</button></div><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button></div><div class="mobile-menu" hidden><a href="#products">Our products</a><a href="studio/" data-studio-link>ZIPAX Studio</a><a href="#about">About ZIPAX</a><a href="#contact">Contact</a></div></header>
 <main id="main" tabindex="-1"></main>
@@ -1114,7 +1162,7 @@ window.ZIPAX_PRODUCTS = [
   }
 ];
 
-window.ZIPAX_IMAGE_ASSETS={"photo-1":"assets/image-02.jpg","photo-2":"assets/image-03.jpg","photo-4":"assets/image-05.jpg","photo-3":"assets/image-68.jpg","photo-5":"assets/image-07.jpg","photo-6":"assets/image-06.jpg","photo-7":"assets/image-08.jpg","photo-8":"assets/image-69.jpg","photo-9":"assets/image-09.jpg","photo-10":"assets/image-70.jpg","photo-11":"assets/image-12.png","photo-13":"assets/image-14.png","photo-12":"assets/image-13.png","photo-14":"assets/image-71.jpg","photo-15":"assets/image-15.png","photo-16":"assets/image-72.jpg","photo-17":"assets/image-16.png","photo-18":"assets/image-73.jpg","photo-19":"assets/image-18.png","photo-20":"assets/image-48.png","photo-21":"assets/image-47.png","photo-22":"assets/image-74.jpg","photo-25":"assets/image-51.webp","photo-23":"assets/image-53.webp","photo-24":"assets/image-52.webp","photo-27":"assets/image-55.webp","photo-29":"assets/image-56.webp","photo-28":"assets/image-58.webp","photo-26":"assets/image-75.jpg","photo-30":"assets/image-76.jpg","photo-32":"assets/image-61.webp","photo-31":"assets/image-60.webp","photo-33":"assets/image-77.jpg","photo-34":"assets/image-63.webp","photo-35":"assets/image-64.webp","photo-36":"assets/image-78.jpg","photo-37":"assets/image-65.webp","photo-38":"assets/image-67.webp","photo-39":"assets/image-62.webp","photo-41":"assets/image-57.webp","photo-40":"assets/image-79.jpg","photo-42":"assets/image-66.webp","photo-43":"assets/image-80.jpg","hero-slider-cutout":"assets/image-48.png","hero-profile-cutout":"assets/image-50.png","home-sandwich-cutout":"assets/image-81.png","home-regular-food-cutout":"assets/image-86.png","home-zipper-solid":"assets/image-85.png","studio-manufacturing":"assets/image-87.jpg"};
+window.ZIPAX_IMAGE_ASSETS={"photo-1":"assets/image-02.jpg","photo-2":"assets/image-03.jpg","photo-3":"assets/image-68.jpg","photo-4":"assets/image-05.jpg","photo-5":"assets/image-07.jpg","photo-6":"assets/image-06.jpg","photo-7":"assets/image-08.jpg","photo-8":"assets/image-69.jpg","photo-9":"assets/image-09.jpg","photo-10":"assets/image-70.jpg","photo-11":"assets/image-12.png","photo-13":"assets/image-14.png","photo-12":"assets/image-13.png","photo-15":"assets/image-15.png","photo-14":"assets/image-71.jpg","photo-17":"assets/image-16.png","photo-16":"assets/image-72.jpg","photo-18":"assets/image-73.jpg","photo-19":"assets/image-18.png","photo-20":"assets/image-48.png","photo-21":"assets/image-47.png","photo-22":"assets/image-74.jpg","photo-25":"assets/image-51.webp","photo-23":"assets/image-53.webp","photo-24":"assets/image-52.webp","photo-29":"assets/image-56.webp","photo-26":"assets/image-75.jpg","photo-27":"assets/image-55.webp","photo-28":"assets/image-58.webp","photo-30":"assets/image-76.jpg","photo-32":"assets/image-61.webp","photo-31":"assets/image-60.webp","photo-33":"assets/image-77.jpg","photo-34":"assets/image-63.webp","photo-35":"assets/image-64.webp","photo-36":"assets/image-78.jpg","photo-37":"assets/image-65.webp","photo-38":"assets/image-67.webp","photo-39":"assets/image-62.webp","photo-40":"assets/image-79.jpg","photo-41":"assets/image-57.webp","photo-42":"assets/image-66.webp","photo-43":"assets/image-80.jpg","hero-slider-cutout":"assets/image-48.png","hero-profile-cutout":"assets/image-50.png","home-sandwich-cutout":"assets/image-81.png","home-regular-food-cutout":"assets/image-86.png","home-zipper-solid":"assets/image-85.png","studio-manufacturing":"assets/image-87.jpg"};
 window.ZIPAX_PHOTO_MAP={"compostable-resealable-single":{"images":["photo-1","photo-2"],"scope":"family-reference","caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-resealable-double":{"images":["photo-2","photo-1"],"scope":"family-reference","caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-slider-general":{"images":["photo-3","photo-4"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-mailing":{"images":["photo-5","photo-6"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-vest":{"images":["photo-7"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"compostable-pet-waste":{"images":["photo-8","photo-9"],"scope":"family-reference","whiteCover":true,"caption":"Third-party range reference · Illustrates the packaging format; final appearance varies by specification."},"regular-pe-single":{"images":["photo-10","photo-11"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-pe-double":{"images":["photo-12","photo-13"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-pp-single":{"images":["photo-14","photo-15"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-pp-double":{"images":["photo-16","photo-17"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-slider-general":{"images":["photo-18","photo-19"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"regular-slider-waterproof":{"images":["photo-20","photo-19"],"scope":"family-reference","whiteCover":true,"caption":"Supplied range photograph · Image shown for format reference; appearance varies by specification."},"compostable-slider-waterproof":{"images":["photo-21"],"scope":"format-reference","whiteCover":true,"caption":"Slider bag photograph · Format reference only; material and waterproof specifications are confirmed during enquiry."},"profile-pe":{"images":["photo-22","photo-23","photo-24","photo-25"],"labels":["PE · Flange Zipper","PE · String Zipper","PE · Slider Zipper","PE · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-pp":{"images":["photo-26","photo-27","photo-28","photo-29"],"labels":["PP · Flange Zipper","PP · String Zipper","PP · Slider Zipper","PP · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-pvc":{"images":["photo-30","photo-31","photo-32"],"labels":["PVC · Slider Zipper","PVC · Slider Zipper","PVC · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-eva":{"images":["photo-33","photo-34","photo-35"],"labels":["EVA · Slider Zipper","EVA · Flange Zipper","EVA · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-pla":{"images":["photo-36","photo-37","photo-38"],"labels":["PLA · Flange Zipper","PLA · Slider Zipper","PLA · String Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-slider":{"images":["photo-30","photo-24","photo-28","photo-39","photo-37"],"labels":["PVC · Slider Zipper","PE · Slider Zipper","PP · Slider Zipper","EVA · Slider Zipper","PLA · Slider Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-flange":{"images":["photo-40","photo-25","photo-41","photo-32","photo-42"],"labels":["EVA · Flange Zipper","PE · Flange Zipper","PP · Flange Zipper","PVC · Flange Zipper","PLA · Flange Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."},"profile-string":{"images":["photo-43","photo-27","photo-38"],"labels":["PE · String Zipper","PP · String Zipper","PLA · String Zipper"],"scope":"zipper-reference","whiteCover":true,"caption":"Product appearance references from Champion Packing. Materials follow the source classification; final specifications are confirmed with your sample."}};
 window.ZIPAX_STUDIO_CONFIG={"submission":{"provider":"formsubmit","endpoint":"https://formsubmit.co/ajax/guobicheng1630@gmail.com","recipient":"guobicheng1630@gmail.com","verified":true},"clientPortalUrl":"","passportPortalUrl":"","aiEndpoint":""};
 window.ZIPAX_ZH={
@@ -2036,18 +2084,18 @@ window.ZIPAX_STUDIO_MODEL = (() => {
   const hex = value => /^#[0-9a-f]{6}$/i.test(value);
   const defaults = () => ({
     version: 1, id: 'ZPX-' + new Date().toISOString().slice(0,10).replaceAll('-','') + '-' + Math.random().toString(36).slice(2,8).toUpperCase(),
-    sourceProduct: '', name: '', bagType: 'resealable', material: 'recommend',
+    sourceProduct: '', name: '', bagType: 'resealable', material: 'PE',
     width: 180, height: 250, thickness: 80, quantity: 1000,
     bodyColor: '#ffffff', finish: 'confirm', printing: 'logo', application: '', notes: '', brandColorNote: '', assistance: true,
     resealable: { subtype: 'single', perforation: false, tactile: false, lipColor: '#e5edf1', lipLine: false, lipLineColor: '#dc1327', zipperColor: '#75b5c5' },
     slider: { subtype: 'standard', sliderColor: '#ffffff', zipperColor: '#75b5c5' },
     logo: { mode: 'text', brand: 'YOUR BRAND', tagline: '', template: 'wordmark', font: 'sans', weight: '600', color: '#041b3e', size: 38, x: 50, y: 47, scale: 70, align: 'center', data: '', filename: '' }
   });
-  function materials(bagType) { return bagType === 'resealable' ? ['recommend','PE','PP','compostable'] : ['recommend','compostable']; }
+  function materials() { return ['PE','PP','compostable']; }
   function active(d) {
     const r = { version:1, projectId:d.id, projectName:d.name, sourceProduct:d.sourceProduct, bagType:d.bagType,
       materialRequest:d.material, widthMm:Number(d.width), heightMm:Number(d.height), singleLayerFilmThicknessUm:Number(d.thickness), quantity:Number(d.quantity),
-      bodyColor:d.bodyColor, finish: d.bagType==='resealable'&&['PE','PP'].includes(d.material)?d.finish:'confirm',
+      bodyColor:d.bodyColor, finish:d.finish,
       printing:d.printing, brandColorNote:d.brandColorNote, application:d.application, notes:d.notes, assistanceRequested:d.assistance };
     if (d.bagType==='resealable') {
       r.closure={subtype:d.resealable.subtype,zipperPerforationRequested:d.resealable.perforation,tactileLineRequested:d.resealable.tactile,
@@ -2084,7 +2132,7 @@ window.ZIPAX_STUDIO_MODEL = (() => {
       d.bagType=p.kind==='slider'?'slider':'resealable';
       d.resealable.subtype=p.kind==='double'?'double':'single';
       d.slider.subtype=p.waterproof==='Yes'?'waterproof':'standard';
-      d.material=p.series==='Compostable'?'compostable':p.material==='Polyethylene (PE)'?'PE':p.material==='Polypropylene (PP)'?'PP':'recommend';
+      d.material=p.series==='Compostable'?'compostable':p.material==='Polypropylene (PP)'?'PP':'PE';
     } else d.notes='Product enquiry: '+p.name;
     return d;
   }
@@ -2132,7 +2180,7 @@ const st=(en,zh)=>{
 const stm=(en,zh)=>translatePhrase(st(en,zh));
 let studioDraft=SM.defaults(),studioTab='bag',studioLoaded=false,studioLogoBusy=false,studioLastFocus=null,studioRequestKind='quote',studioSending=false;
 const studioDraftKey='zipax-studio-draft-v1';
-const studioNames={resealable:st('Resealable Bag','自封袋'),slider:st('Slider Zipper Bag','滑块拉链袋'),single:st('Single-Zip','单拉链'),double:st('Double-Zip','双拉链'),standard:st('Standard','普通款'),waterproof:st('Waterproof requirement','防水需求款'),recommend:st('Ask ZIPAX to recommend','请 ZIPAX 推荐'),compostable:st('Compostable material — to confirm','可堆肥材料 — 待确认'),clear:st('Transparent','透明'),tinted:st('Tinted','着色'),confirm:st('Please confirm the finish','请协助确认效果'),none:st('No printing','无印刷'),logo:st('Logo printing','Logo 印刷'),full:st('Full artwork','整版设计'),advise:st('Please advise','请协助确认')};
+const studioNames={resealable:st('Resealable Bag','自封袋'),slider:st('Slider Zipper Bag','滑块拉链袋'),single:st('Single-Zip','单拉链'),double:st('Double-Zip','双拉链'),standard:st('Standard','普通款'),waterproof:st('Waterproof requirement','防水需求款'),recommend:st('Ask ZIPAX to recommend','请 ZIPAX 推荐'),compostable:st('Compostable material','可堆肥材料'),clear:st('Transparent','透明'),tinted:st('Tinted','着色'),confirm:st('Material finish','随材料效果'),none:st('No printing','无印刷'),logo:st('Logo printing','Logo 印刷'),full:st('Full artwork','整版设计'),advise:st('Please advise','请协助确认')};
 function studioGet(path){return path.split('.').reduce((o,k)=>o[k],studioDraft);}
 function studioSet(path,v){const a=path.split('.');if(a.length===1)studioDraft[a[0]]=v;else studioDraft[a[0]][a[1]]=v;}
 function studioInput(path,type='text',extra=''){return `<input data-design="${path}" type="${type}" value="${esc(studioGet(path))}" ${extra}>`;}
@@ -2142,14 +2190,14 @@ function studioCheck(path,label){return `<label class="studio-check"><input type
 function studioColor(path,label){const value=studioGet(path);return `<div class="studio-color-field"><span>${label}</span><div class="studio-color-inputs"><input type="color" data-design="${path}" value="${value}" aria-label="${esc(label)}"><input type="text" data-design="${path}" value="${value}" pattern="#[0-9A-Fa-f]{6}" maxlength="7" aria-label="${esc(label)} HEX" required></div><div class="studio-swatches" role="group" aria-label="${esc(label)}">${['#ffffff','#041b3e','#dc1327','#75b5c5','#b6c6b2','#e8d7bb'].map(c=>`<button type="button" data-swatch="${c}" data-color-path="${path}" style="--swatch:${c}" aria-label="${esc(label)} ${c}"></button>`).join('')}</div></div>`;}
 function studioBagFields(){return `<div class="studio-field-grid">
 ${studioField(st('Bag format','袋型'),studioSelect('bagType',[['resealable',studioNames.resealable],['slider',studioNames.slider]]),'','wide')}
-${studioField(st('Material request','材料需求'),studioSelect('material',SM.materials(studioDraft.bagType).map(v=>[v,studioNames[v]||v])),st('Material suitability and processing are confirmed with ZIPAX.','材料适用性及可实现工艺由 ZIPAX 确认。'),'wide')}
+${studioField(st('Material request','材料需求'),studioSelect('material',SM.materials(studioDraft.bagType).map(v=>[v,studioNames[v]||v])),studioMaterialDescription(studioDraft.material),'wide')}
 ${studioField(st('Width · mm','宽度 · mm'),studioInput('width','number','min="1" step="any" required'))}
 ${studioField(st('Height · mm','高度 · mm'),studioInput('height','number','min="1" step="any" required'))}
 ${studioField(st('Single-layer film · μm','单层膜厚 · μm'),studioInput('thickness','number','min="1" step="any" required'))}
 ${studioField(st('Quantity · bags','数量 · 个'),studioInput('quantity','number','min="1" step="1" required'))}
 <p class="studio-help wide">${st('These are requested specifications, not confirmed production limits or minimum quantities.','以上为需求规格，不代表已确认的生产范围或起订量。')}</p>
 ${studioColor('bodyColor',st('Bag body','袋身颜色'))}
-${studioDraft.bagType==='resealable'&&['PE','PP'].includes(studioDraft.material)?studioField(st('Film appearance','薄膜效果'),studioSelect('finish',['confirm','clear','tinted'].map(v=>[v,studioNames[v]]))):`<p class="studio-help">${st('Transparency and colouring for this material will be confirmed with your sample.','此材料的透明度与着色效果需通过样品确认。')}</p>`}
+${studioField(st('Film appearance','薄膜效果'),studioSelect('finish',['confirm','clear','tinted'].map(v=>[v,studioNames[v]])))}
 ${studioField(st('Printing','印刷需求'),studioSelect('printing',['none','logo','full','advise'].map(v=>[v,studioNames[v]])),'','wide')}
 ${studioField(st('Application','使用场景'),studioInput('application','text','maxlength="500" placeholder="'+st('What will you pack?','您需要包装什么产品？')+'"'),'','wide')}
 ${studioCheck('assistance',st('I would like ZIPAX to help confirm my specification.','需要 ZIPAX 协助确认材料或工艺。'))}
@@ -2169,6 +2217,8 @@ ${l.mode!=='none'?`${studioField(st('Horizontal position','水平位置'),studio
 ${studioField(st('Project name','项目名称'),studioInput('name','text','maxlength="100"'),'','wide')}
 ${studioField(st('Additional requirements','补充需求'),`<textarea data-design="notes" maxlength="3000" rows="3">${esc(studioDraft.notes)}</textarea>`,'','wide')}
 </div>`;}
+function studioMaterialFinish(material){return material==='PP'?st('Clear & glossy','高透高亮'):material==='compostable'?st('Softly frosted','柔和雾透'):st('Soft clarity','轻微柔雾');}
+function studioMaterialDescription(material){return material==='PP'?st('PP · High clarity with a crisp, glossy finish.','PP · 高透高亮，清晰呈现包装内容。'):material==='compostable'?st('Compostable · A softer, lightly frosted appearance.','可堆肥材料 · 更柔和的雾透质感。'):st('PE · Lightly softened, while remaining clear.','PE · 轻微柔雾，依然清晰。');}
 function studioSvg(d,interactive=true){
  const clipId=interactive?'studio-preview-clip':'studio-static-clip';
  const ratio=Math.min(2.7,Math.max(.4,Number(d.width)/Number(d.height)||.72)),h=ratio>1?320/ratio:390,w=ratio>1?320:390*ratio,x=(500-w)/2,y=70+(390-h)/2,bottom=y+h;
@@ -2185,16 +2235,24 @@ function studioSvg(d,interactive=true){
   }
   logo=`<g ${interactive?'data-logo-drag tabindex="0" role="img" aria-label="'+stm('Move your logo with the position controls or drag it','可拖动 Logo，或使用位置控制')+'"':''} transform="translate(${lx} ${ly})" style="color:${validColor(l.color)};${interactive?'cursor:grab;touch-action:none':''}"><svg width="${boxW}" height="${boxH}" viewBox="0 0 240 132">${mark}</svg></g>`;
  }
- const finish=SM.active(d).finish,opacity=finish==='clear'?.24:finish==='tinted'?.62:.75;
+ const film=d.material==='PP'?{alpha:.07,haze:.025,blur:.12,gloss:.72,edge:'#7593a0'}:d.material==='compostable'?{alpha:.37,haze:.22,blur:1.6,gloss:.16,edge:'#a1aa9c'}:{alpha:.18,haze:.08,blur:.65,gloss:.36,edge:'#8fa4ac'};
+ const finish=SM.active(d).finish,opacity=finish==='tinted'?Math.max(.52,film.alpha):finish==='clear'?film.alpha*.78:film.alpha;
+ const id=interactive?'studio-film-preview':'studio-film-static',bagPath=`M${x} ${y}H${x+w}L${x+w-3} ${bottom}Q250 ${bottom+7} ${x+3} ${bottom}Z`;
  const sliderW=c.subtype==='waterproof'?38:24,sliderH=c.subtype==='waterproof'?31:21;
- return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 550" width="1000" height="1100" class="studio-bag-svg" role="img" aria-label="${stm('Packaging concept preview','包装概念预览')}" data-no-i18n="true"><defs><clipPath id="${clipId}"><path d="M${x} ${y}H${x+w}L${x+w-3} ${bottom}Q250 ${bottom+7} ${x+3} ${bottom}Z"/></clipPath></defs>
+ return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 550" width="1000" height="1100" class="studio-bag-svg" role="img" aria-label="${stm('Packaging concept preview','包装概念预览')}" data-no-i18n="true" data-material="${d.material}"><defs><clipPath id="${clipId}"><path d="${bagPath}"/></clipPath>
+ <linearGradient id="${id}-sheen" x1="0" x2="1" y1="0" y2=".15"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".08" stop-color="#fff" stop-opacity=".1"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#fff" stop-opacity=".03"/><stop offset=".94" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="${id}-edge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".06"/><stop offset=".24" stop-color="#fff" stop-opacity=".95"/><stop offset=".78" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+ <filter id="${id}-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${film.blur}"/></filter></defs>
  <ellipse cx="250" cy="${bottom+18}" rx="${w*.43}" ry="8" fill="#041b3e" opacity=".055"/>
  <g clip-path="url(#${clipId})"><rect data-part="body" x="${x}" y="${y}" width="${w}" height="${h+8}" fill="${validColor(d.bodyColor)}" fill-opacity="${opacity}"/>
+ <rect data-part="film-haze" x="${x}" y="${y}" width="${w}" height="${h+8}" fill="#f8f9f2" fill-opacity="${film.haze}"/>
+ <path d="M${x+5} ${bodyY+5}L${x+8} ${bottom-8}Q250 ${bottom-3} ${x+w-8} ${bottom-8}L${x+w-5} ${bodyY+5}" fill="none" stroke="${film.edge}" stroke-opacity=".22" stroke-width="3" filter="url(#${id}-soft)"/>
+ <rect x="${x}" y="${bodyY}" width="${w}" height="${bodyH+5}" fill="url(#${id}-sheen)" opacity="${film.gloss}"/>
  ${r?`<rect data-part="lip" x="${x}" y="${y}" width="${w}" height="${lip}" fill="${validColor(c.lipColor)}" fill-opacity=".85"/>`:''}
  <g data-part="zipper" stroke="${validColor(c.zipperColor)}" fill="none"><path d="M${x} ${zipY}H${x+w}" stroke-width="4"/><path d="M${x} ${zipY+5}H${x+w}" stroke-width="1" opacity=".7"/>${r&&c.subtype==='double'?`<path d="M${x} ${zipY+14}H${x+w}" stroke-width="4"/><path d="M${x} ${zipY+19}H${x+w}" stroke-width="1" opacity=".7"/>`:''}</g>
  ${r&&c.lipLine?`<path data-part="lip-line" d="M${x} ${y+13}H${x+w}" stroke="${validColor(c.lipLineColor)}" stroke-width="3"/>`:''}
- <path d="M${x+6} ${bodyY+5}V${bottom-6}H${x+w-6}V${bodyY+5}" fill="none" stroke="#8da6b4" stroke-opacity=".24" stroke-width="3"/>
- ${logo}</g><path d="M${x} ${y}H${x+w}L${x+w-3} ${bottom}Q250 ${bottom+7} ${x+3} ${bottom}Z" fill="none" stroke="#96aab4" stroke-width="1.3"/>
+ <path data-part="film-highlight" d="M${x+9} ${bodyY+10}Q${x+7} ${bodyY+bodyH*.48} ${x+12} ${bottom-15}M${x+w-9} ${bodyY+10}Q${x+w-5} ${bodyY+bodyH*.55} ${x+w-12} ${bottom-15}" fill="none" stroke="url(#${id}-edge)" stroke-width="${d.material==='PP'?3:5}" opacity="${film.gloss}" filter="url(#${id}-soft)"/>
+ ${logo}</g><path d="${bagPath}" fill="none" stroke="${film.edge}" stroke-width="${d.material==='PP'?1.2:1}" stroke-opacity=".85"/>
  ${!r?`<g data-part="slider" transform="translate(${x+w*.75} ${zipY-sliderH*.55})"><path d="M3 0H${sliderW-3}Q${sliderW} 1 ${sliderW} 5V${sliderH-3}Q${sliderW/2} ${sliderH+3} 0 ${sliderH-3}V5Q0 1 3 0Z" fill="${validColor(c.sliderColor)}" stroke="#8195a1" stroke-width="1.3"/><path d="M4 4H${sliderW-4}" stroke="#8195a1" opacity=".45"/></g>`:''}
  <g fill="#607685" font-family="Arial, sans-serif" font-size="11"><path d="M${x} ${bottom+42}H${x+w}M${x} ${bottom+37}V${bottom+47}M${x+w} ${bottom+37}V${bottom+47}" stroke="#9baeb7"/><text x="250" y="${bottom+60}" text-anchor="middle">${esc(d.width)} mm</text><path d="M${x-22} ${y}V${bottom}M${x-27} ${y}H${x-17}M${x-27} ${bottom}H${x-17}" stroke="#9baeb7"/><text x="${x-34}" y="${y+h/2}" text-anchor="middle" transform="rotate(-90 ${x-34} ${y+h/2})">${esc(d.height)} mm</text></g></svg>`;
 }
@@ -2209,7 +2267,7 @@ function studioSummaryRows(){const a=SM.active(studioDraft),l=a.logo,r=a.bagType
  ];}
 function studioSummaryText(){return 'ZIPAX Studio\n'+studioSummaryRows().map(([k,v])=>translatePhrase(k)+': '+translatePhrase(v)).join('\n')+'\n\n'+stm('Concept preview only. Final production is subject to sample and artwork approval.','此预览用于概念确认，实际生产以样品和最终确认稿为准。');}
 function studioDesigner(){return `<section class="studio-section studio-designer" id="studio-designer" aria-labelledby="designer-title"><div class="studio-section-title"><div><span class="eyebrow accent">01 / ${st('MAKE IT YOURS','让包装成为您的设计')}</span><h2 id="designer-title">Bag Designer</h2></div><p>${st('A few details. A clearer starting point.','从几个细节开始，让想法清晰可见。')}</p></div>
- <div class="studio-workbench"><div class="studio-preview-column"><div class="studio-preview-panel"><div class="studio-preview-top"><span>${st('LIVE PREVIEW','实时预览')}</span><span id="studio-preview-type"></span></div><div id="studio-preview">${studioSvg(studioDraft)}</div><p>${st('Concept preview only. Final production is subject to sample and artwork approval.','此预览用于概念确认，实际生产以样品和最终确认稿为准。')}</p></div><p class="studio-local-note">${st('Saved drafts stay in this browser on this device. They are not an account, an order or a confirmed specification.','草稿仅保存在此设备的当前浏览器中，不代表账户、订单或已确认规格。')}</p></div>
+ <div class="studio-workbench"><div class="studio-preview-column"><div class="studio-preview-panel"><div class="studio-preview-top"><span id="studio-preview-material"></span><span id="studio-preview-type"></span></div><div id="studio-preview">${studioSvg(studioDraft)}</div><p>${st('Concept preview only. Final production is subject to sample and artwork approval.','此预览用于概念确认，实际生产以样品和最终确认稿为准。')}</p></div><p class="studio-local-note">${st('Saved drafts stay in this browser on this device. They are not an account, an order or a confirmed specification.','草稿仅保存在此设备的当前浏览器中，不代表账户、订单或已确认规格。')}</p></div>
  <div class="studio-settings"><div class="studio-tabs" role="tablist" aria-label="${st('Design settings','设计设置')}">${[['bag',st('Bag','袋型规格')],['closure',st('Closure','封口细节')],['brand',st('Brand','品牌设计')],['summary',st('Review','规格摘要')]].map(([v,l],i)=>`<button id="studio-tab-${v}" role="tab" aria-controls="${v==='summary'?'studio-review':'studio-panel'}" aria-selected="${studioTab===v}" tabindex="${studioTab===v?0:-1}" data-studio-tab="${v}"><small>0${i+1}</small>${l}</button>`).join('')}</div><form id="studio-design-form"><div id="studio-panel" role="tabpanel" aria-labelledby="studio-tab-${studioTab}">${studioTab==='bag'?studioBagFields():studioTab==='closure'?studioClosureFields():studioBrandFields()}</div></form>
  <div id="studio-review" class="studio-summary" role="tabpanel" aria-labelledby="studio-tab-summary" hidden><h3>${st('Your complete specification','完整规格摘要')}</h3><dl id="studio-summary"></dl><div class="studio-inline-actions"><button data-studio-action="spec">${st('Export specifications','导出规格')}</button><button data-studio-action="copy">${st('Copy summary','复制摘要')}</button><button data-studio-action="reset">${st('Reset design','重置设计')}</button></div></div>
  <div class="studio-design-actions"><button class="button red" data-studio-request="quote">${st('Enquire about this design','提交设计并询价')} ↗</button><div><button data-studio-request="sample">${st('Request a sample','申请样品')}</button><button data-studio-launch>${st('Use in Launch Kit','带入 Launch Kit')}</button></div></div>
@@ -2272,11 +2330,11 @@ function studioValidate(){
  return false;
 }
 function studioStatus(text){const el=$('studio-status');if(el)el.textContent=text;}
-function studioRenderSettings(){if(!$('studio-panel'))return;const review=studioTab==='summary';$('studio-design-form').hidden=review;$('studio-review').hidden=!review;if(!review){$('studio-panel').innerHTML=studioTab==='bag'?studioBagFields():studioTab==='closure'?studioClosureFields():studioBrandFields();$('studio-panel').setAttribute('aria-labelledby','studio-tab-'+studioTab);$('studio-design-form').scrollTop=0;}document.querySelectorAll('[data-studio-tab]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.studioTab===studioTab));b.tabIndex=b.dataset.studioTab===studioTab?0:-1;});localizeUI($('studio-design-form'));}
+function studioRenderSettings(){studioClosePopover();if(!$('studio-panel'))return;const review=studioTab==='summary';$('studio-design-form').hidden=review;$('studio-review').hidden=!review;if(!review){$('studio-panel').innerHTML=studioTab==='bag'?studioBagFields():studioTab==='closure'?studioClosureFields():studioBrandFields();$('studio-panel').setAttribute('aria-labelledby','studio-tab-'+studioTab);$('studio-design-form').scrollTop=0;}document.querySelectorAll('[data-studio-tab]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.studioTab===studioTab));b.tabIndex=b.dataset.studioTab===studioTab?0:-1;});localizeUI($('studio-design-form'));studioEnhanceControls();}
 function studioRefresh(replacePreview=true){
  if(!$('studio-preview'))return;
  if(replacePreview)$('studio-preview').innerHTML=studioSvg(studioDraft);
- $('studio-preview-type').textContent=studioNames[studioDraft[studioDraft.bagType].subtype];
+ $('studio-preview-type').textContent=studioNames[studioDraft[studioDraft.bagType].subtype];if($('studio-preview-material'))$('studio-preview-material').textContent=translatePhrase(studioDraft.material==='compostable'?studioNames.compostable:studioDraft.material)+' · '+translatePhrase(studioMaterialFinish(studioDraft.material));
  $('studio-summary').innerHTML=studioSummaryRows().map(([k,v])=>`<div><dt>${esc(translatePhrase(k))}</dt><dd data-no-i18n>${esc(translatePhrase(v))}</dd></div>`).join('');
  $('studio-launch-project').textContent=studioDraft.id+(studioDraft.name?' · '+studioDraft.name:'');if($('studio-workspace-project'))$('studio-workspace-project').textContent=studioDraft.name||studioDraft.id;localizeUI($('studio-preview-type'));
 }
@@ -2345,7 +2403,7 @@ function studioAssistant(){if($('studio-chat')){$('studio-chat').hidden=false;$(
  document.body.insertAdjacentHTML('beforeend',`<section id="studio-chat" class="studio-chat" aria-label="ZIPAX AI"><div class="studio-chat-head">${studioMascot()}<div><strong>ZIPAX AI</strong><small>${st('Guided FAQ · live AI not connected','常见问题引导 · 实时 AI 尚未接入')}</small></div><button data-chat-minimise aria-label="${st('Minimise assistant','收起助手')}">−</button><button data-chat-close aria-label="${st('Close assistant','关闭助手')}">×</button></div><div class="studio-chat-messages" aria-live="polite"><div class="studio-chat-message">${st('Hi, I’m your ZIPAX assistant. What would you like to create? Choose a topic below for a prepared answer.','您好，我是 ZIPAX 包装助手。您想设计怎样的包装？选择下面的话题，查看已整理的解答。')}</div></div><div class="studio-chat-options">${studioFaq.map(f=>`<button data-faq="${f.key}">${f.question}</button>`).join('')}</div><div class="studio-chat-context"><label class="studio-check"><input id="studio-ai-consent" type="checkbox"><span>${st('Allow this guide to read my current design on this device','允许本机引导读取当前设计')}</span></label><button data-chat-design>${st('Review my current settings','查看当前设置')}</button><button data-studio-request="support">${st('Contact technical support','联系技术支持')} ↗</button></div></section>`);localizeUI($('studio-chat'));$('studio-chat-open').hidden=true;}
 function studioChatMessage(text,kind='assistant'){const box=document.querySelector('.studio-chat-messages');if(!box)return;const el=document.createElement('div');el.className='studio-chat-message '+kind;el.textContent=text;box.append(el);box.scrollTop=box.scrollHeight;}
 function studioInstallAssistant(){if($('studio-chat-open'))return;const b=document.createElement('button');b.id='studio-chat-open';b.className='studio-chat-open';b.dataset.studioAssistant='';b.setAttribute('aria-label',stm('Open ZIPAX packaging guide','打开 ZIPAX 包装指南'));b.innerHTML=studioMascot()+'<span>ZIPAX AI</span>';document.body.append(b);}
-function studioRouteUpdate(){const inStudio=Boolean(document.querySelector('.studio-page'));document.body.classList.toggle('studio-active',inStudio);if(!inStudio){$('studio-chat')?.remove();$('studio-chat-open')?.remove();return;}studioInstallAssistant();initStudio();studioWorkspaceInit();}
+function studioRouteUpdate(){studioClosePopover();const inStudio=Boolean(document.querySelector('.studio-page'));document.body.classList.toggle('studio-active',inStudio);if(!inStudio){$('studio-chat')?.remove();$('studio-chat-open')?.remove();return;}studioInstallAssistant();initStudio();studioWorkspaceInit();}
 function studioScroll(section){studioSetWorkspaceView(section,{focus:true});}
 let studioDrag=null;
 document.addEventListener('pointerdown',e=>{const target=e.target.closest('[data-logo-drag]');if(!target||!e.target.closest('#studio-preview'))return;e.preventDefault();const svg=target.ownerSVGElement,b=svg.getBoundingClientRect(),ratio=Math.min(2.7,Math.max(.4,Number(studioDraft.width)/Number(studioDraft.height)||.72)),h=ratio>1?320/ratio:390,w=ratio>1?320:390*ratio,bodyH=h-(studioDraft.bagType==='resealable'&&studioDraft.resealable.subtype==='double'?56:46),boxW=w*.85*(studioDraft.logo.scale/100),boxH=Math.min(bodyH*.6,boxW*.55);studioDrag={target,px:e.clientX,py:e.clientY,x:studioDraft.logo.x,y:studioDraft.logo.y,units:1/(svg.getScreenCTM()?.a||b.width/500),availableX:Math.max(1,w-16-boxW),availableY:Math.max(1,bodyH-24-boxH),transform:target.getAttribute('transform')};target.setPointerCapture(e.pointerId);});
@@ -2354,7 +2412,7 @@ for(const event of ['pointerup','pointercancel'])document.addEventListener(event
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-studio-tab]')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const tabs=['bag','closure','brand','summary'];studioTab=tabs[(tabs.indexOf(studioTab)+(e.key==='ArrowRight'?1:3))%4];studioRenderSettings();$('studio-tab-'+studioTab).focus();}if(e.target.closest('[data-logo-drag]')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const key=e.key==='ArrowUp'||e.key==='ArrowDown'?'y':'x';studioDraft.logo[key]=Math.max(0,Math.min(100,studioDraft.logo[key]+(e.key==='ArrowUp'||e.key==='ArrowLeft'?-2:2)));studioRefresh();document.querySelector('[data-logo-drag]')?.focus();}});
 document.addEventListener('input',e=>{const el=e.target;if(!el.matches('[data-design]'))return;const path=el.dataset.design;if(el.type==='file')return;const value=el.type==='checkbox'?el.checked:['number','range'].includes(el.type)?(el.value===''?'':Number(el.value)):el.value;
  if(path.endsWith('Color')||path==='logo.color'){if(!/^#[0-9a-f]{6}$/i.test(value)){el.setCustomValidity(stm('Enter a six-digit HEX colour, for example #041B3E.','请输入六位 HEX 色值，例如 #041B3E。'));return;}document.querySelectorAll(`[data-design="${path}"]`).forEach(x=>{x.value=value;x.setCustomValidity('');});}
- studioSet(path,value);if(path==='bagType'&&!SM.materials(value).includes(studioDraft.material))studioDraft.material='recommend';
+ studioSet(path,value);if(path==='bagType'&&!SM.materials(value).includes(studioDraft.material))studioDraft.material='PE';
  if(['bagType','material','resealable.lipLine','logo.mode'].includes(path))studioRenderSettings();studioRefresh();
 });
 document.addEventListener('change',e=>{if(e.target.id==='studio-logo-file')studioUpload(e.target.files[0]);});
@@ -2432,6 +2490,103 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')studioCloseToolMenu();});
 window.addEventListener('zipax:language',()=>{if(document.querySelector('.studio-workspace'))studioSetWorkspaceView(studioWorkspaceView,{updateUrl:false});});
+
+/* Shared rounded controls, with native inputs retained as the form's source of truth. */
+let studioPopover=null,studioControlSerial=0,studioTypeahead='',studioTypeaheadAt=0;
+const studioControlChevron='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>';
+function studioEnhanceControls(){
+ document.querySelectorAll('.studio-page select[data-design]').forEach(select=>{
+  if(select.dataset.enhanced)return;
+  select.dataset.enhanced='true';select.hidden=true;select.tabIndex=-1;
+  const label=select.closest('label'),caption=label.querySelector(':scope > span'),hint=label.querySelector('small'),id='studio-choice-'+(++studioControlSerial);
+  caption.id=id+'-label';
+  const button=document.createElement('button');button.type='button';button.className='studio-choice';button.dataset.studioChoice=select.dataset.design;
+  button.id=id;button.setAttribute('role','combobox');button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false');button.setAttribute('aria-labelledby',caption.id);
+  if(hint){hint.id=id+'-hint';button.setAttribute('aria-describedby',hint.id);}
+  button.innerHTML='<span data-choice-value data-no-i18n></span>'+studioControlChevron;select.after(button);button.querySelector('span').textContent=select.selectedOptions[0]?.textContent;
+ });
+ document.querySelectorAll('.studio-page input[type=color][data-design]').forEach(input=>{
+  if(input.dataset.enhanced)return;
+  input.dataset.enhanced='true';input.hidden=true;input.tabIndex=-1;
+  const button=document.createElement('button');button.type='button';button.className='studio-color-trigger';button.dataset.studioColor=input.dataset.design;button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',input.getAttribute('aria-label'));button.style.setProperty('--selected-color',input.value);input.after(button);
+ });
+}
+function studioClosePopover(restoreFocus=false){
+ if(!studioPopover)return;const {trigger,panel}=studioPopover;studioPopover=null;
+ trigger.setAttribute('aria-expanded','false');trigger.removeAttribute('aria-activedescendant');trigger.removeAttribute('aria-controls');panel.remove();
+ if(restoreFocus&&trigger.isConnected)trigger.focus({preventScroll:true});
+}
+function studioPositionPopover(panel,trigger){
+ const r=trigger.getBoundingClientRect(),vv=window.visualViewport;
+ const vw=vv?.width||innerWidth,vh=vv?.height||innerHeight,ox=vv?.offsetLeft||0,oy=vv?.offsetTop||0,margin=12,gap=8;
+ const width=Math.min(vw-margin*2,Math.max(r.width,panel.classList.contains('studio-color-popover')?280:240));
+ panel.style.width=width+'px';
+ const below=vh+oy-r.bottom-gap-margin,above=r.top-oy-gap-margin,desired=Math.min(390,panel.scrollHeight+2),up=below<desired&&above>below;
+ panel.style.maxHeight=Math.max(100,Math.min(390,up?above:below))+'px';
+ panel.style.left=Math.max(ox+margin,Math.min(r.left,ox+vw-width-margin))+'px';
+ const height=panel.getBoundingClientRect().height;panel.style.top=(up?Math.max(oy+margin,r.top-gap-height):r.bottom+gap)+'px';
+}
+function studioOpenChoice(trigger){
+ const select=trigger.previousElementSibling;if(!(select instanceof HTMLSelectElement))return;
+ if(studioPopover?.trigger===trigger){studioClosePopover();return;}studioClosePopover();
+ const panel=document.createElement('div');panel.id='studio-control-popover';panel.className='studio-control-popover studio-choice-popover';panel.setAttribute('role','listbox');panel.setAttribute('aria-labelledby',trigger.getAttribute('aria-labelledby'));
+ const material=select.dataset.design==='material';
+ panel.innerHTML=Array.from(select.options).map((option,i)=>`<div id="studio-choice-option-${i}" class="studio-choice-option" role="option" aria-selected="${option.selected}" data-choice-index="${i}">${material?`<i class="studio-material-swatch material-${option.value}" aria-hidden="true"></i>`:''}<span><strong data-no-i18n>${esc(option.textContent)}</strong>${material?`<small>${studioMaterialFinish(option.value)}</small>`:''}</span><svg class="studio-choice-check" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10 3 3 7-7"/></svg></div>`).join('');
+ document.body.append(panel);localizeUI(panel);studioPopover={type:'choice',panel,trigger,select,index:select.selectedIndex};trigger.setAttribute('aria-expanded','true');trigger.setAttribute('aria-controls',panel.id);studioPositionPopover(panel,trigger);studioHighlightChoice(select.selectedIndex);trigger.focus({preventScroll:true});
+}
+function studioHighlightChoice(index){
+ if(studioPopover?.type!=='choice')return;const p=studioPopover,options=[...p.panel.children];p.index=(index+options.length)%options.length;
+ options.forEach((el,i)=>el.classList.toggle('is-active',i===p.index));const active=options[p.index];p.trigger.setAttribute('aria-activedescendant',active.id);active.scrollIntoView({block:'nearest'});
+}
+function studioChoose(index){
+ const p=studioPopover;if(p?.type!=='choice')return;const path=p.select.dataset.design;p.select.selectedIndex=index;studioClosePopover();p.select.dispatchEvent(new Event('input',{bubbles:true}));p.select.dispatchEvent(new Event('change',{bubbles:true}));
+ studioSyncControls();document.querySelector(`[data-studio-choice="${path}"]`)?.focus({preventScroll:true});
+}
+function studioSyncControls(){
+ document.querySelectorAll('[data-studio-choice]').forEach(button=>{const select=button.previousElementSibling;button.querySelector('[data-choice-value]').textContent=select.selectedOptions[0]?.textContent||'';});
+ document.querySelectorAll('[data-studio-color]').forEach(button=>{const input=button.previousElementSibling;button.style.setProperty('--selected-color',input.value);button.setAttribute('aria-label',input.getAttribute('aria-label'));});
+}
+function studioOpenColor(trigger){
+ if(studioPopover?.trigger===trigger){studioClosePopover();return;}studioClosePopover();
+ const input=trigger.previousElementSibling,hex=input.value,rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+ const panel=document.createElement('section');panel.id='studio-control-popover';panel.className='studio-control-popover studio-color-popover';panel.setAttribute('role','dialog');panel.setAttribute('aria-label',input.getAttribute('aria-label'));
+ panel.innerHTML=`<div class="studio-color-popover-head"><strong>${esc(input.getAttribute('aria-label'))}</strong><button type="button" data-color-done aria-label="${st('Close colour picker','关闭颜色选择')}">×</button></div><div class="studio-color-sample" style="--selected-color:${hex}"><span data-no-i18n>${hex.toUpperCase()}</span></div>${['R','G','B'].map((label,i)=>`<label class="studio-color-channel"><span>${label}</span><input type="range" min="0" max="255" value="${rgb[i]}" data-color-channel="${i}" aria-label="${[st('Red channel','红色通道'),st('Green channel','绿色通道'),st('Blue channel','蓝色通道')][i]}"><output>${rgb[i]}</output></label>`).join('')}<button type="button" class="studio-color-done" data-color-done>${st('Done','完成')}</button>`;
+ document.body.append(panel);localizeUI(panel);studioPopover={type:'color',panel,trigger,input};trigger.setAttribute('aria-expanded','true');trigger.setAttribute('aria-controls',panel.id);studioPositionPopover(panel,trigger);panel.querySelector('input').focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+ const option=e.target.closest('[data-choice-index]');if(option){studioChoose(Number(option.dataset.choiceIndex));return;}
+ const choice=e.target.closest('[data-studio-choice]');if(choice){studioOpenChoice(choice);return;}
+ const color=e.target.closest('[data-studio-color]');if(color){studioOpenColor(color);return;}
+ if(e.target.closest('[data-color-done]'))studioClosePopover(true);
+});
+document.addEventListener('pointerdown',e=>{if(studioPopover&&!studioPopover.panel.contains(e.target)&&!studioPopover.trigger.contains(e.target))studioClosePopover();},true);
+document.addEventListener('input',e=>{
+ if(e.target.matches('[data-design]'))studioSyncControls();
+ if(!e.target.matches('[data-color-channel]')||studioPopover?.type!=='color')return;
+ const p=studioPopover,channels=[...p.panel.querySelectorAll('[data-color-channel]')],hex='#'+channels.map(x=>Number(x.value).toString(16).padStart(2,'0')).join('');
+ channels.forEach(x=>x.nextElementSibling.value=x.value);p.panel.querySelector('.studio-color-sample').style.setProperty('--selected-color',hex);p.panel.querySelector('.studio-color-sample span').textContent=hex.toUpperCase();p.input.value=hex;p.input.dispatchEvent(new Event('input',{bubbles:true}));
+});
+document.addEventListener('keydown',e=>{
+ const choice=e.target.closest('[data-studio-choice]');
+ if(e.key==='Escape'&&studioPopover){e.preventDefault();studioClosePopover(true);return;}
+ if(e.key==='Tab'&&studioPopover?.type==='choice'){studioClosePopover();return;}
+ if(studioPopover?.type==='color'&&e.key==='Tab'){
+  const p=studioPopover,focusable=[...p.panel.querySelectorAll('button,input')];if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===focusable.at(-1)){e.preventDefault();focusable[0].focus();}return;
+ }
+ if(!choice)return;
+ if(['ArrowDown','ArrowUp','Home','End','Enter',' '].includes(e.key)){
+  e.preventDefault();if(!studioPopover){studioOpenChoice(choice);if(e.key==='Home')studioHighlightChoice(0);if(e.key==='End')studioHighlightChoice(studioPopover.select.options.length-1);return;}
+  if(['Enter',' '].includes(e.key)){studioChoose(studioPopover.index);return;}
+  const p=studioPopover;studioHighlightChoice(e.key==='Home'?0:e.key==='End'?p.select.options.length-1:p.index+(e.key==='ArrowDown'?1:-1));
+ }else if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  if(!studioPopover)studioOpenChoice(choice);const now=Date.now();studioTypeahead=(now-studioTypeaheadAt<700?studioTypeahead:'')+e.key.toLocaleLowerCase();studioTypeaheadAt=now;
+  const i=[...studioPopover.select.options].findIndex(o=>o.textContent.toLocaleLowerCase().startsWith(studioTypeahead));if(i>=0)studioHighlightChoice(i);
+ }
+});
+document.addEventListener('scroll',e=>{if(studioPopover&&!studioPopover.panel.contains(e.target))studioClosePopover();},true);
+document.addEventListener('focusin',e=>{if(studioPopover&&!studioPopover.panel.contains(e.target)&&e.target!==studioPopover.trigger)studioClosePopover();});
+window.addEventListener('resize',()=>studioClosePopover());
+window.addEventListener('zipax:language',()=>{studioClosePopover();studioSyncControls();});
 
 'use strict';
 const $=id=>document.getElementById(id),P=window.ZIPAX_PRODUCTS;let svgIndex=0,lastTrigger=null,lastQKind=null;const state={series:'All',category:'All',query:'',profileView:'material'};
